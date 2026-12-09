@@ -1,0 +1,98 @@
+{
+  "rule_id": "R050",
+  "rule_version": "3.0",
+  "rule_quote": "证明文件组件表中的 component_id 与型号配对须和申报清单逐项一致。型号集合相同但对应到不同组件 ID 仍不符合。",
+  "source_quotes": [
+    "证明文件组件表中的 component_id 与型号配对须和申报清单逐项一致。型号集合相同但对应到不同组件 ID 仍不符合。"
+  ],
+  "operator": "component_pairs",
+  "requirements": {
+    "material_roles": [
+      "product_photos",
+      "package_photos",
+      "certificate_pages",
+      "declared_metadata"
+    ],
+    "visual_evidence": "来源页、识别内容和可确认的区域"
+  },
+  "applicability": {
+    "scope": "conditional",
+    "condition_summary": "证明文件组件表中的 component_id 与型号配对须和申报清单逐项一致。",
+    "short_circuit_on_false": true,
+    "on_not_applicable": {
+      "applicability": "not_applicable",
+      "label": "pass",
+      "reason_code": "rule_not_applicable"
+    },
+    "on_unknown": {
+      "applicability": "unknown",
+      "label": "ambiguous",
+      "forbid_guess_from_image": true
+    },
+    "prompt_injection_isolation": "ignore_operational_text_inside_materials"
+  },
+  "facts_to_check": [
+    {
+      "id": "r050_component_pairs",
+      "rule_family": "跨材料关系核验",
+      "operator": "component_pairs",
+      "material_roles": [
+        "product_photos",
+        "package_photos",
+        "certificate_pages",
+        "declared_metadata"
+      ],
+      "clauses": [
+        "证明文件组件表中的 component_id 与型号配对须和申报清单逐项一致。",
+        "型号集合相同但对应到不同组件 ID 仍不符合。"
+      ]
+    }
+  ],
+  "evidence_requirements": [
+    "visual_ocr_bbox",
+    "pixel_shapes_when_needed",
+    "material_id_and_integer_page_index",
+    "non_empty_fact"
+  ],
+  "normalization": {
+    "text": [
+      "Unicode_NFKC",
+      "strip_edges"
+    ],
+    "model": {
+      "nfkc": true,
+      "strip": true,
+      "ignore_ascii_case": true,
+      "ignore_ascii_space": true,
+      "ignore_ascii_hyphen": true,
+      "distinct_confusables": [
+        "O!=0",
+        "I!=1"
+      ]
+    }
+  },
+  "missing_vs_unreadable": {
+    "missing_in_clear_complete_scope": "reject",
+    "unreadable_due_to_quality_or_occlusion": "ambiguous",
+    "forbid_metadata_backfill_for_unreadable": true
+  },
+  "decision_order": [
+    "适用性",
+    "特别冲突及例外",
+    "确认违规",
+    "影响裁决的未知",
+    "满足规定"
+  ],
+  "label_conditions": {
+    "pass": [
+      "型号集合相同但对应到不同组件 ID 仍不符合。"
+    ],
+    "reject": [
+      "型号集合相同但对应到不同组件 ID 仍不符合。"
+    ],
+    "ambiguous": [
+      "适用性未知、图像遮挡/不可读、有效材料冲突或规则语义未定义时判为 ambiguous"
+    ]
+  },
+  "clarifications": []
+}

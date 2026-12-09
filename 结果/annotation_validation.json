@@ -1,0 +1,23 @@
+{
+  "official": false,
+  "issues": [],
+  "missing": [],
+  "score7": 7.0,
+  "details": [
+    {
+      "annotation_id": "public-annotation-1",
+      "correct": true,
+      "issues": []
+    },
+    {
+      "annotation_id": "public-annotation-2",
+      "correct": true,
+      "issues": []
+    },
+    {
+      "annotation_id": "public-annotation-3",
+      "correct": true,
+      "issues": []
+    }
+  ]
+}

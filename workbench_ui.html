@@ -1,0 +1,2270 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>O2 审核工作台</title>
+<style>
+:root {
+  /* Palette & tokens measured from careers.shein.cn/AI-Challenge + ourlifeos.ai */
+  --bg: #030409;
+  --bg-elev: #0a0b12;
+  --panel: #0e1018;
+  --panel-2: #070910;
+  --glass: rgba(24, 27, 40, 0.72);
+  --glass-soft: rgba(255, 255, 255, 0.03);
+  --ink: #f5f4f8;
+  --ink-2: #d9d8e3;
+  --muted: #a7a8b4;
+  --dim: #767888;
+  --acc: #72b4ee;
+  --acc-deep: #3b82f6;
+  --orchid: #f8ace1;
+  --gold: #f7ca74;
+  --ok: #5be3a4;
+  --bad: #ff7b6b;
+  --warn: #f7ca74;
+  --line: rgba(255, 255, 255, 0.09);
+  --line-acc: rgba(114, 180, 238, 0.24);
+  --line-strong: rgba(114, 180, 238, 0.45);
+  --font-sans: "PingFang SC", "Noto Sans SC", "Archivo", "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --radius-panel: 14px;
+  --radius-ctrl: 9px;
+}
+* { box-sizing: border-box; }
+html { color-scheme: dark; }
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-2);
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(900px 580px at 80% -40px, rgba(40, 80, 200, 0.16), transparent 70%),
+    radial-gradient(640px 480px at 6% 35%, rgba(248, 172, 225, 0.045), transparent 70%),
+    radial-gradient(760px 520px at 50% 100%, rgba(114, 180, 238, 0.06), transparent 70%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(10, 11, 18, 0.84);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(14px) saturate(130%);
+  box-shadow: inset 0 -1px 0 rgba(114, 180, 238, 0.08);
+}
+.header-inner {
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 0 18px;
+}
+.brand-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+.brand-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 8px 0; }
+.brand-mark {
+  width: 24px; height: 24px; border-radius: 7px;
+  display: grid; place-items: center;
+  background: linear-gradient(135deg, rgba(114, 180, 238, 0.22), rgba(248, 172, 225, 0.16));
+  border: 1px solid rgba(114, 180, 238, 0.42);
+  box-shadow: 0 0 18px -4px rgba(114, 180, 238, 0.55);
+  font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--ink);
+}
+header .brand {
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  background: linear-gradient(100deg, #ffffff 42%, #d8e7ff 78%, #f8ace1 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--acc);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.eyebrow-dot {
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--orchid);
+  box-shadow: 0 0 8px 1px rgba(248, 172, 225, 0.75);
+}
+.console-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 0 6px;
+}
+.flow-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--dim);
+  white-space: nowrap;
+  padding-right: 4px;
+}
+.top-actions.stepper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  flex: 1 1 auto;
+}
+.step-node {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 7px;
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid transparent;
+  box-shadow: none;
+  transition: border-color 0.18s var(--ease), background 0.18s var(--ease), box-shadow 0.18s var(--ease);
+}
+.step-node:hover {
+  border-color: rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.04);
+}
+.step-node.done {
+  border-color: transparent;
+  background: transparent;
+}
+.step-node.done:hover {
+  border-color: rgba(91, 227, 164, 0.35);
+  background: rgba(91, 227, 164, 0.06);
+}
+.step-node.current {
+  border-color: rgba(114, 180, 238, 0.62);
+  background: rgba(114, 180, 238, 0.12);
+  box-shadow: 0 0 16px -6px rgba(114, 180, 238, 0.58);
+}
+.step-num {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--dim);
+}
+.step-node.done .step-num { color: rgba(91, 227, 164, 0.78); }
+.step-node.current .step-num { color: var(--acc); }
+.step-state {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--dim);
+  white-space: nowrap;
+}
+.step-node.done .step-state { color: rgba(138, 240, 191, 0.78); }
+.step-node.current .step-state { color: #b7dcff; }
+.step-arrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--dim);
+  opacity: 0.55;
+  user-select: none;
+}
+.top-actions .step-node button,
+.top-actions .step-node button:hover:not(:disabled),
+.top-actions .step-node button:active:not(:disabled) {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 1px 2px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted);
+  border-radius: 4px;
+  transform: none;
+}
+.top-actions .step-node.done button { color: var(--ink-2); }
+.top-actions .step-node.current button { color: #ffffff; font-weight: 600; }
+.top-actions .step-node:hover button:not(:disabled) { color: #ffffff; }
+.top-actions button, .nav button, button {
+  font-family: var(--font-sans);
+  background: linear-gradient(180deg, rgba(114, 180, 238, 0.22), rgba(59, 130, 246, 0.16));
+  color: var(--ink);
+  border: 1px solid rgba(114, 180, 238, 0.45);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius-ctrl);
+  padding: 7px 13px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: border-color 0.2s var(--ease), background 0.2s var(--ease), box-shadow 0.22s var(--ease), transform 0.15s var(--ease);
+}
+button:hover:not(:disabled) {
+  border-color: rgba(114, 180, 238, 0.8);
+  background: linear-gradient(180deg, rgba(114, 180, 238, 0.34), rgba(59, 130, 246, 0.24));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 0 22px -8px rgba(114, 180, 238, 0.55);
+}
+button:focus-visible, input:focus-visible, select:focus-visible, .table-wrapper:focus-visible, #unit-list:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 2px;
+}
+button.secondary {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: var(--line);
+  color: var(--ink-2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+button.secondary:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: #474856;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+button.danger {
+  background: linear-gradient(180deg, rgba(255, 123, 107, 0.22), rgba(239, 68, 68, 0.16));
+  border-color: rgba(255, 123, 107, 0.52);
+  color: #ffd8d3;
+}
+button.danger:hover:not(:disabled) {
+  border-color: rgba(255, 123, 107, 0.85);
+  background: linear-gradient(180deg, rgba(255, 123, 107, 0.32), rgba(239, 68, 68, 0.24));
+}
+button.ghost {
+  background: rgba(12, 13, 20, 0.72);
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+button.sm { padding: 4px 10px; font-size: 12px; border-radius: 7px; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+button.is-loading::before {
+  content: ""; width: 12px; height: 12px; border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.3); border-top-color: var(--acc);
+  animation: spin 0.7s linear infinite; display: inline-block;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  margin: 0 0 -1px 0;
+  border: 0;
+}
+.nav button {
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  box-shadow: none;
+  border-radius: 6px 6px 0 0;
+  padding: 11px 14px 10px;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+.nav button:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.035);
+  border-color: transparent;
+  border-bottom-color: rgba(255, 255, 255, 0.22);
+  color: var(--ink);
+  box-shadow: none;
+}
+.nav button.active {
+  background: linear-gradient(180deg, transparent 0%, rgba(114, 180, 238, 0.1) 100%);
+  border-color: transparent;
+  border-bottom: 2px solid var(--acc);
+  color: #ffffff;
+  font-weight: 700;
+  box-shadow: none;
+}
+main { padding: 18px; max-width: 1480px; margin: 0 auto; }
+.view { display: none; }
+.view.active { display: block; animation: viewIn 0.2s var(--ease); }
+@keyframes viewIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+/* LifeOS Pulse-inspired dark glass panels + SHEIN corner hairline accents */
+.panel {
+  position: relative;
+  background: linear-gradient(180deg, rgba(18, 20, 27, 0.92), rgba(9, 11, 18, 0.96));
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  padding: 16px;
+  margin-bottom: 14px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 24px 60px -34px rgba(0, 0, 0, 0.9);
+}
+.panel-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+.panel-head h2 { margin: 0; }
+.grid2 { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 12px; }
+.rules-split { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(320px, 1fr); gap: 14px; align-items: start; margin-top: 10px; }
+.ev-split { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.9fr); gap: 12px; margin-top: 10px; align-items: start; }
+@media (max-width: 1020px){ .rules-split, .ev-split { grid-template-columns: 1fr; } }
+@media (max-width: 900px){ .grid2 { grid-template-columns: 1fr; } }
+h2 { margin: 0 0 10px; font-size: 1.08rem; font-weight: 700; color: var(--ink); letter-spacing: -0.015em; }
+h3 { margin: 8px 0 8px; font-size: 0.92rem; font-weight: 600; color: var(--muted); }
+.muted { color: var(--muted); font-size: 0.87rem; }
+pre, code, .mono { font-family: var(--font-mono); font-size: 12px; }
+pre {
+  background: #05070d;
+  padding: 10px 12px;
+  border-radius: 9px;
+  overflow: auto;
+  max-height: 260px;
+  margin: 6px 0 0;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--ink-2);
+}
+input, select {
+  font-family: var(--font-sans);
+  padding: 7px 11px;
+  border-radius: var(--radius-ctrl);
+  border: 1px solid #353746;
+  background: #070910;
+  color: var(--ink);
+  font-size: 13px;
+  transition: border-color 0.18s var(--ease);
+}
+input:hover, select:hover { border-color: #54576b; }
+.table-wrapper {
+  overflow: auto;
+  max-block-size: 64vh;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel-2);
+}
+table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13px; }
+thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #10131d;
+  border-bottom: 1px solid var(--line-acc);
+  padding: 9px 11px;
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+}
+td { border-bottom: 1px solid rgba(255, 255, 255, 0.05); padding: 8px 11px; text-align: left; vertical-align: middle; }
+tbody tr { transition: background 0.15s ease; }
+tbody tr:hover { background: rgba(114, 180, 238, 0.06); }
+tbody tr.active-row { background: rgba(114, 180, 238, 0.12); box-shadow: inset 2px 0 0 var(--acc); }
+
+.tag {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 2px 9px; border-radius: 999px; font-size: 11.5px;
+  font-family: var(--font-mono); font-weight: 600;
+  background: rgba(255, 255, 255, 0.06); border: 1px solid var(--line); color: var(--ink-2);
+}
+.tag.pass, .tag.built, .tag.ok { background: rgba(91, 227, 164, 0.12); border-color: rgba(91, 227, 164, 0.45); color: #8af0bf; }
+.tag.reject, .tag.failed, .tag.plugin_failed { background: rgba(255, 123, 107, 0.14); border-color: rgba(255, 123, 107, 0.52); color: #ffb3a8; }
+.tag.ambiguous, .tag.interrupted, .tag.plugin_timeout { background: rgba(247, 202, 116, 0.13); border-color: rgba(247, 202, 116, 0.5); color: #f8d896; }
+.tag.pending, .tag.skipped_disabled { background: rgba(167, 168, 180, 0.1); border-color: rgba(167, 168, 180, 0.28); color: var(--muted); }
+.tag.running { background: rgba(114, 180, 238, 0.16); border-color: rgba(114, 180, 238, 0.55); color: #a7d4ff; }
+
+#toast {
+  position: fixed; right: 18px; bottom: 18px; max-width: 420px;
+  background: rgba(16, 19, 29, 0.94);
+  border: 1px solid var(--line-acc);
+  backdrop-filter: blur(12px);
+  padding: 10px 14px; border-radius: 10px; display: none; z-index: 50;
+  color: var(--ink);
+  box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.list-item { padding: 9px 11px; border-bottom: 1px solid rgba(255, 255, 255, 0.05); cursor: pointer; transition: background 0.15s ease; }
+.list-item:hover { background: rgba(114, 180, 238, 0.07); }
+.list-item.active { background: rgba(114, 180, 238, 0.13); border-left: 3px solid var(--acc); }
+.list-item.jump-flash { animation: flash 0.8s ease 2; }
+#canvasWrap {
+  position: relative; background: #04060b; border: 1px solid var(--line);
+  border-radius: 10px; overflow: auto; min-height: 240px; max-height: 54vh;
+  display: flex; align-items: flex-start; justify-content: flex-start; padding: 8px;
+}
+#evCanvas { display: block; border-radius: 4px; }
+.evidence-item {
+  padding: 9px 11px; border: 1px solid var(--line); border-radius: 10px;
+  margin: 0 0 8px; cursor: pointer; background: #070910;
+  transition: border-color 0.18s var(--ease), background 0.18s var(--ease);
+}
+.evidence-item:hover { border-color: var(--line-strong); background: rgba(114, 180, 238, 0.05); }
+.evidence-item.active { border-color: var(--gold); background: rgba(247, 202, 116, 0.07); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06); }
+.flash { animation: flash 0.8s ease 2; }
+@keyframes flash { 50% { outline: 3px solid var(--gold); } }
+.rowbtns { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; align-items: center; }
+.errbox {
+  border: 1px solid rgba(255, 123, 107, 0.55);
+  background: rgba(255, 123, 107, 0.08);
+  padding: 11px 13px; border-radius: 10px; margin: 8px 0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+.okbox {
+  border: 1px solid rgba(91, 227, 164, 0.4);
+  background: rgba(91, 227, 164, 0.06);
+  padding: 11px 13px; border-radius: 10px; margin: 8px 0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+.warnbox {
+  border: 1px solid rgba(247, 202, 116, 0.6);
+  background: rgba(247, 202, 116, 0.08);
+  padding: 12px 14px; border-radius: 10px; margin: 8px 0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+.warnbox .warn-title { color: var(--gold); font-weight: 700; font-size: 0.98rem; }
+.warnbox .warn-detail { margin-top: 6px; font-weight: 400; overflow-wrap: anywhere; word-break: break-all; color: var(--ink-2); }
+.neutral-slot { border: 1px solid var(--line); background: #070910; padding: 10px 12px; border-radius: 10px; margin: 8px 0; }
+.recovery-details > summary { cursor: pointer; font-weight: 700; font-size: 1.02rem; color: var(--ink); }
+.recovery-details > summary .muted { font-weight: 400; margin-left: 8px; }
+.active-bar {
+  display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center;
+  padding: 10px 14px; border: 1px solid var(--line-acc); border-radius: 11px;
+  background: linear-gradient(90deg, rgba(114, 180, 238, 0.08), rgba(10, 11, 18, 0.85));
+  color: var(--ink); margin: 8px 0 6px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+.active-bar .kv { display: inline-flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.active-bar .lbl { color: var(--muted); font-size: 12px; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: 0.06em; }
+.active-bar button.copy-btn, button.copy-btn { padding: 3px 9px; font-size: 12px; background: rgba(255, 255, 255, 0.06); border-color: var(--line); }
+.pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; font-family: var(--font-mono); background: rgba(255, 255, 255, 0.08); border: 1px solid var(--line); }
+.pill.cand { background: rgba(114, 180, 238, 0.16); border-color: rgba(114, 180, 238, 0.55); color: #a7d4ff; }
+.pill.base { background: rgba(91, 227, 164, 0.14); border-color: rgba(91, 227, 164, 0.45); color: #8af0bf; }
+.pill.ok { background: rgba(91, 227, 164, 0.14); border-color: rgba(91, 227, 164, 0.45); color: #8af0bf; }
+.pill.bad { background: rgba(255, 123, 107, 0.14); border-color: rgba(255, 123, 107, 0.5); color: #ffb3a8; }
+.pill.warn { background: rgba(247, 202, 116, 0.14); border-color: rgba(247, 202, 116, 0.5); color: var(--gold); }
+.active-paths { margin: 0 0 8px; }
+.active-paths > summary { cursor: pointer; color: var(--muted); font-size: 0.88rem; }
+.active-paths .kv-row { display: grid; grid-template-columns: 190px 1fr; gap: 8px; margin: 4px 0; font-size: 12px; }
+.active-paths .kv-row .v { overflow-wrap: anywhere; word-break: break-all; white-space: normal; font-family: var(--font-mono); }
+@media (max-width: 700px){ .active-paths .kv-row { grid-template-columns: 1fr; } }
+
+/* 规则预览侧栏 */
+.rule-preview-sticky {
+  position: sticky; top: 132px;
+  background: linear-gradient(180deg, rgba(16, 19, 29, 0.94), rgba(7, 9, 16, 0.98));
+  border: 1px solid var(--line-acc);
+  border-radius: 12px; padding: 14px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+.rule-preview-sticky pre { max-height: 44vh; white-space: pre-wrap; word-break: break-word; }
+
+/* LifeOS-style ticked progress rail & status pills */
+.seg-wrap { margin: 10px 0 8px; }
+.seg-bar {
+  height: 11px; border-radius: 999px; background: #05070d;
+  border: 1px solid var(--line); overflow: hidden; display: flex;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+.seg-bar > div { height: 100%; transition: width 0.25s var(--ease); }
+.seg-built { background: linear-gradient(90deg, #34d399, var(--ok)); box-shadow: 0 0 12px rgba(91, 227, 164, 0.45); }
+.seg-running { background: linear-gradient(90deg, #60a5fa, var(--acc)); }
+.seg-interrupted { background: var(--gold); }
+.seg-failed { background: var(--bad); }
+.seg-pending { background: #3f4252; }
+.filter-pills { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; align-items: center; }
+.filter-pills button {
+  background: rgba(255, 255, 255, 0.03); border: 1px solid var(--line);
+  color: var(--muted); padding: 4px 11px; font-size: 12px; font-family: var(--font-mono);
+  border-radius: 999px; box-shadow: none;
+}
+.filter-pills button.active {
+  background: rgba(114, 180, 238, 0.16); color: var(--ink); border-color: var(--line-strong);
+}
+.empty-state { padding: 22px; text-align: center; border: 1px dashed #353746; border-radius: 10px; background: #05070d; color: var(--muted); margin-top: 8px; }
+
+/* 证据页工具栏 & 解释卡片 */
+.ev-toolbar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.ev-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.ev-tabs button {
+  background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line);
+  color: var(--muted); padding: 4px 10px; font-size: 12px; font-family: var(--font-mono); box-shadow: none;
+}
+.ev-tabs button.active { background: rgba(114, 180, 238, 0.18); color: var(--ink); border-color: var(--line-strong); }
+.explain-compact { display: grid; gap: 6px; font-size: 13px; }
+.explain-compact pre { max-height: 92px; white-space: pre-wrap; word-break: break-word; }
+
+/* LifeOS Pulse-inspired KPI cards with bottom accent stripe */
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 10px 0; }
+.kpi-card {
+  position: relative; overflow: hidden;
+  background: linear-gradient(180deg, rgba(16, 19, 29, 0.9), rgba(7, 9, 16, 0.95));
+  border: 1px solid var(--line); border-radius: 11px; padding: 11px 13px 13px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+.kpi-card::after {
+  content: ""; position: absolute; left: 12px; right: 12px; bottom: 0; height: 2px; border-radius: 2px;
+  background: rgba(167, 168, 180, 0.3);
+}
+.kpi-card.ok::after { background: linear-gradient(90deg, var(--ok), rgba(91, 227, 164, 0.25)); box-shadow: 0 0 10px rgba(91, 227, 164, 0.6); }
+.kpi-card.bad::after { background: linear-gradient(90deg, var(--bad), rgba(255, 123, 107, 0.25)); box-shadow: 0 0 10px rgba(255, 123, 107, 0.55); }
+.kpi-card.warn::after { background: linear-gradient(90deg, var(--gold), rgba(247, 202, 116, 0.25)); }
+.kpi-card.acc::after { background: linear-gradient(90deg, var(--acc), rgba(114, 180, 238, 0.25)); box-shadow: 0 0 10px rgba(114, 180, 238, 0.5); }
+.kpi-card .kpi-label { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; color: var(--muted); }
+.kpi-card .kpi-val { font-size: 1.4rem; font-weight: 700; margin-top: 4px; font-variant-numeric: tabular-nums; color: var(--ink); }
+.kpi-card.ok .kpi-val { color: var(--ok); }
+.kpi-card.bad .kpi-val { color: var(--bad); }
+.kpi-card.warn .kpi-val { color: var(--gold); }
+.kpi-card.acc .kpi-val { color: var(--acc); }
+
+.chip-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.id-chip {
+  background: #070910; border: 1px solid var(--line-acc); color: var(--acc);
+  padding: 3px 9px; border-radius: 7px; font-size: 12px; font-family: var(--font-mono); cursor: pointer;
+}
+.id-chip:hover { border-color: var(--acc); background: rgba(114, 180, 238, 0.14); }
+.id-chip.bad { border-color: rgba(255, 123, 107, 0.5); color: #ffb3a8; }
+.id-chip.ok { border-color: rgba(91, 227, 164, 0.5); color: #8af0bf; }
+details.json-details { margin-top: 10px; }
+details.json-details > summary { cursor: pointer; color: var(--muted); font-size: 12px; font-family: var(--font-mono); }
+.plugin-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 10px; margin-top: 8px; }
+.plugin-card {
+  background: linear-gradient(180deg, rgba(16, 19, 29, 0.85), rgba(7, 9, 16, 0.94));
+  border: 1px solid var(--line); border-radius: 11px; padding: 13px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="brand-row">
+      <div class="brand-left">
+        <div class="brand-mark">O2</div>
+        <div class="brand">O2 AI 商品审核官 · 审核工作台</div>
+        <span class="eyebrow"><span class="eyebrow-dot"></span>TRACK A</span>
+      </div>
+      <div class="nav" id="view-nav" role="tablist" aria-label="视图导航">
+        <button data-view="rules" class="active" type="button" role="tab" aria-selected="true">规则管理</button>
+        <button data-view="builds" type="button" role="tab" aria-selected="false">构建状态</button>
+        <button data-view="evidence" type="button" role="tab" aria-selected="false">审核证据</button>
+        <button data-view="compare" type="button" role="tab" aria-selected="false">版本比较</button>
+        <button data-view="plugins" type="button" role="tab" aria-selected="false">插件配置</button>
+      </div>
+    </div>
+    <div class="console-strip">
+      <span class="flow-label">主流程</span>
+      <div class="top-actions stepper" id="p-ux-01-entries" aria-label="主流程">
+        <div class="step-node" id="step-node-1" title="导入官方进阶规则 60 条">
+          <span class="step-num">01</span>
+          <button id="btn-import-all" type="button">导入全部规则</button>
+          <span class="step-state" id="step-state-1">待导入</span>
+        </div>
+        <span class="step-arrow" aria-hidden="true">→</span>
+        <div class="step-node" id="step-node-2" title="真实构建 1 条规则并生成产物">
+          <span class="step-num">02</span>
+          <button id="btn-build-one" type="button">单条真实构建</button>
+          <span class="step-state" id="step-state-2">待构建</span>
+        </div>
+        <span class="step-arrow" aria-hidden="true">→</span>
+        <div class="step-node" id="step-node-3" title="加载默认预测并定位证据框">
+          <span class="step-num">03</span>
+          <button id="btn-goto-evidence" type="button">证据定位</button>
+          <span class="step-state" id="step-state-3">待定位</span>
+        </div>
+        <span class="step-arrow" aria-hidden="true">→</span>
+        <div class="step-node" id="step-node-4" title="校验门禁并激活候选产物">
+          <span class="step-num">04</span>
+          <button id="btn-activate" type="button">候选激活</button>
+          <span class="step-state" id="step-state-4">未激活</span>
+        </div>
+        <span class="step-arrow" aria-hidden="true">⇄</span>
+        <div class="step-node" id="step-node-5" title="一键安全回滚至基线产物">
+          <span class="step-num">05</span>
+          <button id="btn-rollback" type="button">版本回滚</button>
+          <span class="step-state" id="step-state-5">基线保底</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="view active" id="view-rules">
+    <div class="panel">
+      <h2>规则管理</h2>
+      <p class="muted">默认导入进阶规则 60 条（R001–R060，唯一 rule_id=60）；基础规则 B001（3.0 / 3.1）可按需额外导入，不计入进阶规则计数。</p>
+      <div class="rowbtns">
+        <button class="secondary" type="button" onclick="importRules(true, this)">额外导入 B001</button>
+        <button class="secondary" type="button" onclick="importBadDemo(this)">导入含坏行测试文件</button>
+        <button class="secondary" type="button" id="btn-refresh-rules" onclick="refreshRules(this, true)">刷新</button>
+      </div>
+      <div class="rowbtns">
+        <input id="rule-search" type="search" placeholder="搜索规则 ID / 标题 / 原文关键词" style="min-width:240px;"/>
+        <select id="rule-family-filter" aria-label="规则族筛选">
+          <option value="">全部类别</option>
+          <option value="B001">基础规则 B001</option>
+          <option value="R">进阶规则 R*</option>
+        </select>
+        <select id="rule-version-filter" aria-label="规则版本筛选">
+          <option value="">全部版本</option>
+          <option value="3.0">3.0</option>
+          <option value="3.1">3.1</option>
+        </select>
+        <span id="rules-stats" class="muted"></span>
+      </div>
+      <div id="import-result"></div>
+      <div class="rules-split">
+        <div class="table-wrapper" tabindex="0" role="region" aria-label="规则列表">
+          <table id="rules-table"><thead><tr><th>rule_id</th><th>version</th><th>构建状态</th><th>SHA</th><th>操作</th></tr></thead><tbody></tbody></table>
+        </div>
+        <div id="rule-detail" class="rule-preview-sticky">
+          <div class="muted">点击左侧任意规则的「展开原文」，即可在此固定预览面板查看完整原文、SHA 与版本对比，或直接触发单条构建。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="view-builds">
+    <div class="panel">
+      <h2>构建状态</h2>
+      <div class="rowbtns">
+        <button id="btn-batch-start" type="button" onclick="batchStart(this)">60 条批量开始</button>
+        <button class="danger" type="button" onclick="batchInterrupt(this)">触发中断</button>
+        <button type="button" onclick="batchResume(this)">断点续跑</button>
+        <button class="secondary" type="button" onclick="injectBad(this)">注入坏规则失败</button>
+        <button class="secondary" type="button" id="btn-refresh-jobs" onclick="refreshJobs(false, this, true)">刷新台账</button>
+      </div>
+      <div class="rowbtns">
+        <label class="muted">批次选择 <select id="batch-select"><option value="">当前 / 全部任务</option><option value="__single__">单条构建记录</option><option value="__all__">全部历史任务</option></select></label>
+        <div class="filter-pills" id="build-status-pills">
+          <button type="button" data-status="" class="active">全部</button>
+          <button type="button" data-status="built">built</button>
+          <button type="button" data-status="failed">failed</button>
+          <button type="button" data-status="interrupted">interrupted</button>
+          <button type="button" data-status="pending">pending</button>
+          <button type="button" data-status="running">running</button>
+        </div>
+      </div>
+      <div class="seg-wrap" id="build-progress-wrap">
+        <div class="seg-bar" id="build-progress-bar"></div>
+      </div>
+      <div id="build-counts" class="muted"></div>
+      <div id="build-msg"></div>
+      <div id="build-empty" class="empty-state" style="display:none;">当前筛选下暂无构建任务。可点击上方「单条真实构建」或「60 条批量开始」启动真实构建，或在「规则管理」行内指定规则构建。</div>
+      <div class="table-wrapper" tabindex="0" role="region" aria-label="构建任务台账">
+        <table id="jobs-table"><thead><tr><th>job_id</th><th>规则</th><th>状态</th><th>错误码 / 原因</th><th>产物摘要 & SHA</th><th>操作</th></tr></thead><tbody></tbody></table>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="view-evidence">
+    <div class="panel">
+      <h2>审核证据</h2>
+      <div class="rowbtns">
+        <button id="btn-load-baseline" class="secondary" type="button" onclick="loadDefaultRun(this)">加载 baseline 预测</button>
+        <select id="run-select"></select>
+        <input id="filter-rule" placeholder="规则 ID" style="width:120px;"/>
+        <select id="filter-label"><option value="">全部结论</option><option>pass</option><option>reject</option><option>ambiguous</option></select>
+        <button class="secondary" type="button" onclick="refreshPredictions()">筛选</button>
+        <span class="muted" id="ev-kbd-hint">提示：可用 ↑ / ↓ 键切换审核单元</span>
+      </div>
+      <div class="grid2">
+        <div>
+          <h3>审核单元 <span id="unit-stats" class="muted"></span></h3>
+          <div id="unit-list" tabindex="0" style="max-height:72vh;overflow:auto;border:1px solid var(--line);border-radius:8px;background:var(--panel-2);"></div>
+        </div>
+        <div>
+          <h3>审核结论与规则解释</h3>
+          <div id="explain-panel" class="muted">选择左侧单元</div>
+          <div class="ev-split">
+            <div>
+              <div class="ev-toolbar">
+                <div class="ev-tabs" id="material-tabs"></div>
+                <div class="rowbtns" style="margin:0;">
+                  <button type="button" class="ghost sm" onclick="setCanvasZoom('fit')">适应窗口</button>
+                  <button type="button" class="ghost sm" onclick="setCanvasZoom(1)">100%</button>
+                  <button type="button" class="ghost sm" onclick="stepCanvasZoom(-0.2)">-</button>
+                  <span id="zoom-pct" class="mono muted">适应</span>
+                  <button type="button" class="ghost sm" onclick="stepCanvasZoom(0.2)">+</button>
+                </div>
+              </div>
+              <div id="canvasWrap"><canvas id="evCanvas"></canvas></div>
+            </div>
+            <div>
+              <h3 style="margin-top:0;">证据定位列表</h3>
+              <div id="evidence-list" style="max-height:54vh;overflow:auto;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="view-compare">
+    <div class="panel">
+      <h2>版本比较 · 激活 · 回滚 · 导出</h2>
+      <div class="rowbtns">
+        <label>基线运行 <select id="cmp-a"></select></label>
+        <label>候选运行 <select id="cmp-b"></select></label>
+        <button id="btn-do-compare" type="button" onclick="doCompare(this)">标准比较</button>
+        <button id="btn-do-export" class="secondary" type="button" onclick="doExport(this)">结果导出</button>
+      </div>
+      <div id="active-box"></div>
+      <div id="compare-guard"></div>
+      <div id="compare-result"></div>
+      <div id="export-result"></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-plugins">
+    <div class="panel">
+      <h2>插件配置与故障隔离</h2>
+      <div class="rowbtns">
+        <button id="btn-run-eval" type="button" onclick="runEval(this)">运行评估</button>
+        <button class="secondary" type="button" onclick="refreshPlugins()">刷新</button>
+        <button class="secondary" type="button" onclick="resetPluginCounts(this)">重置调用次数</button>
+      </div>
+      <div id="plugin-list"></div>
+      <div id="eval-result"></div>
+    </div>
+
+    <div class="panel guide-card" id="pux03-exceptions">
+      <details class="recovery-details" open>
+      <summary>异常与恢复状态<span class="muted">（正常状态下无告警；仅当实际触发异常时高亮并给出恢复操作）</span></summary>
+      <div class="neutral-slot" id="pux03-slot-import" data-slot="bad_import"><strong>异常1：坏规则导入</strong><div class="muted">读取中…</div></div>
+      <div class="neutral-slot" id="pux03-slot-build" data-slot="build_failure"><strong>异常2：构建失败</strong><div class="muted">读取中…</div></div>
+      <div class="neutral-slot" id="pux03-slot-plugin" data-slot="plugin_failure"><strong>异常3：评估插件失败</strong><div class="muted">读取中…</div></div>
+      </details>
+    </div>
+  </section>
+</main>
+<div id="toast"></div>
+<script>
+const api = (path, opts={}) => fetch(path, {
+  headers: { "Content-Type": "application/json", ...(opts.headers||{}) },
+  ...opts,
+}).then(async r => {
+  const t = await r.text();
+  try { return JSON.parse(t); } catch { return { ok:false, error:t.slice(0,500), status:r.status }; }
+});
+
+function toast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.style.display = "block";
+  setTimeout(() => el.style.display = "none", 4000);
+}
+
+// ---- 异步防重入锁与按钮 loading 态 ----
+const inflightKeys = new Set();
+async function withLockAndLoading(lockKey, btns, loadingLabel, fn) {
+  if (lockKey && inflightKeys.has(lockKey)) {
+    toast("操作正在执行中，请勿重复提交");
+    return null;
+  }
+  const btnList = (Array.isArray(btns) ? btns : [btns]).filter(Boolean);
+  const snapshots = btnList.map(b => ({ el: b, text: b.textContent, wasDisabled: b.disabled }));
+  if (lockKey) inflightKeys.add(lockKey);
+  for (const s of snapshots) {
+    s.el.disabled = true;
+    s.el.classList.add("is-loading");
+    s.el.setAttribute("aria-busy", "true");
+    if (loadingLabel && snapshots.length === 1) s.el.textContent = loadingLabel;
+  }
+  try {
+    return await fn();
+  } finally {
+    if (lockKey) inflightKeys.delete(lockKey);
+    for (const s of snapshots) {
+      s.el.disabled = s.wasDisabled;
+      s.el.classList.remove("is-loading");
+      s.el.removeAttribute("aria-busy");
+      if (loadingLabel && snapshots.length === 1) s.el.textContent = s.text;
+    }
+  }
+}
+
+function showView(name) {
+  document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === "view-" + name));
+  document.querySelectorAll("#view-nav button").forEach(b => {
+    const on = b.dataset.view === name;
+    b.classList.toggle("active", on);
+    b.setAttribute("aria-selected", on ? "true" : "false");
+  });
+  if (name === "evidence") ensureEvidenceView();
+  if (name === "compare") ensureCompareView();
+  if (name === "plugins") refreshExceptions();
+}
+
+document.querySelectorAll("#view-nav button").forEach(b => b.addEventListener("click", () => showView(b.dataset.view)));
+document.getElementById("btn-import-all").onclick = () => { showView("rules"); importRules(false, document.getElementById("btn-import-all")); };
+document.getElementById("btn-build-one").onclick = () => { showView("builds"); buildSingle(null, null, document.getElementById("btn-build-one"), true); };
+document.getElementById("btn-goto-evidence").onclick = () => { showView("evidence"); loadDefaultRun(document.getElementById("btn-goto-evidence")); };
+document.getElementById("btn-activate").onclick = () => { showView("compare"); doActivate(document.getElementById("btn-activate")); };
+document.getElementById("btn-rollback").onclick = () => { showView("compare"); doRollback(document.getElementById("btn-rollback")); };
+document.querySelectorAll(".step-node").forEach(node => {
+  node.addEventListener("click", (e) => {
+    if (e.target.closest("button")) return;
+    const btn = node.querySelector("button");
+    if (btn && !btn.disabled) btn.click();
+  });
+});
+
+// ---- P-UX-03：坏行摘要覆盖全部坏行；下一步按原因区分 ----
+const BAD_ROW_TAIL = "合法规则已入库，无需整文件重来。";
+function nextActionForBadRow(reason) {
+  const r = String(reason || "");
+  if (r.startsWith("缺少 rule_text")) return "在该行补上 rule_text 后重导；" + BAD_ROW_TAIL;
+  if (r.startsWith("缺少 rule_id")) return "在该行补上缺失的 rule_id / version 后重导；" + BAD_ROW_TAIL;
+  if (r.startsWith("JSON 解析失败") || r.startsWith("行不是 JSON 对象")) return "修正该行 JSON 后重导；" + BAD_ROW_TAIL;
+  return "按该行原因修正后重导；" + BAD_ROW_TAIL;
+}
+function normalizeBadRows(rows) {
+  return (rows || []).map(e => ({ ...e, next_action: nextActionForBadRow(e.reason) }));
+}
+function summarizeBadRows(rows) {
+  const bad = normalizeBadRows(rows);
+  const nos = bad.map(e => String(e.line_no)).join("、");
+  return {
+    failed_object: `规则 JSONL 第 ${nos} 行（共 ${bad.length} 条坏行）`,
+    reason: bad.map(e => `第 ${e.line_no} 行：${e.reason || "未知"}`).join("；"),
+    next_action: bad.map(e => `第 ${e.line_no} 行：${e.next_action}`).join("；"),
+    bad_rows: bad,
+  };
+}
+function badImportBoxHtml(title, rows) {
+  const sm = summarizeBadRows(rows);
+  return `<div class="errbox"><strong>${escapeHtml(title)}</strong>
+    <div>失败对象：${escapeHtml(sm.failed_object)}</div>
+    <div>原因：${escapeHtml(sm.reason)}</div>
+    <div>可继续：${escapeHtml(sm.next_action)}</div>
+    <pre>${escapeHtml(JSON.stringify(sm.bad_rows, null, 2))}</pre></div>`;
+}
+
+function exceptionSlotHtml(title, slot, detailHtml) {
+  if (!slot || !slot.occurred) {
+    const t = (slot && slot.empty_text) || "尚未发生真实的异常";
+    return `<strong>${title}</strong><div class="muted pux03-empty">${escapeHtml(t)}</div>`;
+  }
+  return `<strong>${title} · 真实发生</strong>
+    <div>失败对象：${escapeHtml(slot.failed_object || "")}</div>
+    <div>原因：${escapeHtml(slot.reason || "")}</div>
+    <div>可继续：${escapeHtml(slot.next_action || "")}</div>
+    ${detailHtml || ""}`;
+}
+function markExceptionSlot(el, slot) {
+  const occurred = !!(slot && slot.occurred);
+  el.classList.toggle("errbox", occurred);
+  el.classList.toggle("neutral-slot", !occurred);
+  el.dataset.occurred = occurred ? "1" : "0";
+}
+let lastPluginConfigs = null;
+async function refreshExceptions() {
+  const [res, plugs] = await Promise.all([api("/api/exceptions"), api("/api/plugins")]);
+  if (plugs && plugs.plugins) lastPluginConfigs = plugs.plugins;
+  const si = document.getElementById("pux03-slot-import");
+  const sb = document.getElementById("pux03-slot-build");
+  const sp = document.getElementById("pux03-slot-plugin");
+  if (!si || !sb || !sp) return;
+  if (!res || res.ok === false) {
+    const msg = `<div class="muted">读取异常记录失败：${escapeHtml((res && res.error) || "未知")}</div>`;
+    for (const [el, t] of [[si, "异常1：坏规则导入"], [sb, "异常2：构建失败"], [sp, "异常3：评估插件失败"]]) {
+      el.innerHTML = "<strong>" + t + "</strong>" + msg;
+      markExceptionSlot(el, null);
+    }
+    return;
+  }
+  const bi = res.bad_import || {};
+  let importDetail = "";
+  if (bi.occurred) {
+    const rows = normalizeBadRows(bi.bad_rows || []);
+    importDetail = `<div class="muted">记录：${escapeHtml(bi.log_id || "")} · ${escapeHtml(bi.created_at || "")}</div>
+      <pre>${escapeHtml(JSON.stringify(rows, null, 2))}</pre>`;
+  }
+  si.innerHTML = exceptionSlotHtml("异常1：坏规则导入", bi, importDetail);
+  markExceptionSlot(si, bi);
+  const bf = res.build_failure || {};
+  const buildDetail = bf.occurred ? `<div class="muted">记录：${escapeHtml(bf.job_id || "")} · 更新于 ${escapeHtml(bf.updated_at || "")}</div>` : "";
+  sb.innerHTML = exceptionSlotHtml("异常2：构建失败", bf, buildDetail);
+  markExceptionSlot(sb, bf);
+  const pf = res.plugin_failure || {};
+  let pluginDetail = "";
+  if (pf.occurred) {
+    const pid = pf.plugin_id || "";
+    const cfg = (lastPluginConfigs || []).find(x => x.plugin_id === pid);
+    const disabled = cfg ? !cfg.enabled : false;
+    pluginDetail = `<div class="muted">记录：${escapeHtml(pf.report_id || "")} · ${escapeHtml(pf.created_at || "")}</div>
+      <div class="rowbtns">
+        <button type="button" class="secondary" id="btn-disable-failed-plugin" data-pid="${escapeHtml(pid)}" ${disabled ? "disabled" : ""}>${disabled ? "该插件已禁用" : "一键禁用该插件"}</button>
+        <span class="muted" id="disable-plugin-status">${disabled ? escapeHtml(pid) + " 当前为禁用状态" : ""}</span>
+      </div>`;
+  }
+  sp.innerHTML = exceptionSlotHtml("异常3：评估插件失败", pf, pluginDetail);
+  markExceptionSlot(sp, pf);
+  const dbtn = document.getElementById("btn-disable-failed-plugin");
+  if (dbtn && !dbtn.disabled) dbtn.onclick = () => disableFailedPlugin(dbtn.dataset.pid);
+}
+
+async function disableFailedPlugin(pid) {
+  if (!pid) return;
+  const btn = document.getElementById("btn-disable-failed-plugin");
+  await withLockAndLoading("disable_" + pid, btn, "禁用中…", async () => {
+    const res = await api("/api/plugins/set", { method:"POST", body: JSON.stringify({ plugin_id: pid, enabled: false }) });
+    const after = ((res && res.plugins) || []).find(x => x.plugin_id === pid);
+    const ok = !!after && !after.enabled;
+    if (res && res.plugins) lastPluginConfigs = res.plugins;
+    toast(ok ? ("已禁用插件 " + pid) : ("禁用插件失败：" + ((res && res.error) || "未知")));
+    await refreshPlugins();
+    await refreshExceptions();
+  });
+}
+
+// ---- 规则管理：搜索、筛选、右侧固定原文追溯、行内指定构建 + 构建状态回显 ----
+let cachedRules = [];
+let selectedRuleKey = null;
+let latestJobByRule = {};
+let lastActivePointer = null;
+
+function updatePipelineStepper() {
+  const advUnique = new Set(cachedRules.filter(r => String(r.rule_id).startsWith("R")).map(r => r.rule_id)).size;
+  const hasB001 = cachedRules.some(r => r.rule_id === "B001");
+  const totalRules = cachedRules.length;
+  const builtRules = Object.values(latestJobByRule).filter(j => j && j.status === "built").length;
+  const hasRuns = (cachedRuns || []).some(r => (r.prediction_count || 0) > 0);
+  const actName = lastActivePointer && lastActivePointer.active;
+
+  let nextStep = 1;
+  if (advUnique < 60) nextStep = 1;
+  else if (builtRules === 0) nextStep = 2;
+  else if (!hasRuns) nextStep = 3;
+  else if (actName !== "candidate") nextStep = 4;
+  else nextStep = 5;
+
+  const setNode = (idx, done, label) => {
+    const node = document.getElementById("step-node-" + idx);
+    const st = document.getElementById("step-state-" + idx);
+    const isCur = idx === nextStep;
+    if (node) {
+      node.classList.toggle("done", !!done && !isCur);
+      node.classList.toggle("current", isCur);
+    }
+    if (st) st.textContent = label;
+  };
+
+  let step1Label = "待导入";
+  if (totalRules > 0) {
+    if (advUnique > 0 && hasB001) step1Label = `${advUnique}+B001`;
+    else if (advUnique > 0) step1Label = `${advUnique}条`;
+    else step1Label = `${totalRules}条`;
+  }
+
+  setNode(1, advUnique >= 60, step1Label);
+  setNode(2, builtRules > 0, builtRules ? `已建 ${builtRules}` : "待构建");
+  setNode(3, hasRuns, hasRuns ? `就绪 ${cachedRuns.length}批` : "待定位");
+  setNode(4, actName === "candidate", actName === "candidate" ? "已激活" : "未激活");
+  setNode(5, actName === "baseline", actName === "baseline" ? "当前基线" : "可回滚");
+}
+
+async function importRules(includeB001, triggerBtn) {
+  const btns = [triggerBtn, document.getElementById("btn-import-all")];
+  await withLockAndLoading("import_rules", btns, "导入中…", async () => {
+    const res = await api("/api/rules/import", { method:"POST", body: JSON.stringify({ include_b001: !!includeB001 }) });
+    const box = document.getElementById("import-result");
+    if (res.bad_rows && res.bad_rows.length) {
+      box.innerHTML = badImportBoxHtml("规则导入异常", res.bad_rows) + `<div class="okbox">${escapeHtml(res.message||"")}</div>`;
+    } else if (res.ok === false) {
+      box.innerHTML = `<div class="errbox">${escapeHtml(res.error || JSON.stringify(res))}</div>`;
+    } else {
+      box.innerHTML = `<div class="okbox">${escapeHtml(res.message||JSON.stringify(res))}</div>`;
+    }
+    toast("唯一规则 ID: " + (res.advanced_unique_rule_ids ?? res.unique_rule_ids ?? "-"));
+    await refreshRules();
+    refreshExceptions();
+  });
+}
+
+async function importBadDemo(triggerBtn) {
+  await withLockAndLoading("import_bad", triggerBtn, "测试导入中…", async () => {
+    const ensured = await api("/api/rules/import", { method:"POST", body: JSON.stringify({ ensure_bad_mix: true }) });
+    const box = document.getElementById("import-result");
+    if (!ensured || ensured.ok === false) {
+      box.innerHTML = `<div class="errbox"><strong>测试导入失败</strong><div>${escapeHtml((ensured && ensured.error) || "请求失败")}</div></div>`;
+      toast("测试导入失败：" + ((ensured && ensured.error) || "请检查规则文件"));
+      return;
+    }
+    const bad = ensured.bad_rows || [];
+    if (bad.length) {
+      const okBanner = `<div class="okbox"><strong>容错隔离测试通过</strong>：测试文件共 ${(ensured.parsed_valid || 0) + bad.length} 行，合法规则 ${ensured.parsed_valid || 0} 条已正常处理（新增 ${ensured.inserted || 0}、去重 ${ensured.skipped_duplicates || 0}），以下 ${bad.length} 条坏行已精准隔离未崩溃。</div>`;
+      box.innerHTML = okBanner + badImportBoxHtml("坏行拦截明细（容错测试预期）", bad);
+      toast(`容错测试完成：合法 ${ensured.parsed_valid || 0} 条正常，已隔离 ${bad.length} 条坏行`);
+    } else {
+      box.innerHTML = `<div class="errbox"><strong>坏规则导入异常（真实导入结果）</strong>
+        <div>本次导入没有坏行</div><pre>${escapeHtml(JSON.stringify(ensured, null, 2))}</pre></div>`;
+    }
+    await refreshRules();
+    refreshExceptions();
+  });
+}
+
+function showRuleDetail(r) {
+  selectedRuleKey = `${r.rule_id}@${r.version}`;
+  const sibling = cachedRules.find(x => x.rule_id === r.rule_id && x.version !== r.version);
+  const box = document.getElementById("rule-detail");
+  box.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+      <h3 style="margin:0;color:var(--ink);">规则原文追溯 · ${escapeHtml(r.rule_id)} @ ${escapeHtml(r.version)}</h3>
+      <div class="rowbtns" style="margin:0;">
+        ${sibling ? `<button type="button" class="ghost sm" id="btn-rule-sibling">切换看 ${escapeHtml(sibling.version)}</button>` : ""}
+        <button type="button" class="sm" id="btn-rule-build-preview">构建此规则</button>
+      </div>
+    </div>
+    <div class="muted" style="margin:6px 0;">
+      类别：${escapeHtml(r.family || (String(r.rule_id).startsWith("B") ? "B001" : "advanced"))}
+      ${r.title ? " · " + escapeHtml(r.title) : ""}
+    </div>
+    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;margin-bottom:6px;">
+      <span class="muted">正文 SHA：</span>
+      <span class="mono" title="${escapeHtml(r.source_sha256||"")}">${escapeHtml((r.source_sha256||"").slice(0,16))}…</span>
+      <button type="button" class="copy-btn sm" id="btn-copy-rule-sha">复制完整 SHA</button>
+    </div>
+    <pre>${escapeHtml(r.raw_text||"")}</pre>`;
+  const cbtn = document.getElementById("btn-copy-rule-sha");
+  if (cbtn) cbtn.onclick = () => copyText(r.source_sha256 || "");
+  const sbtn = document.getElementById("btn-rule-sibling");
+  if (sbtn && sibling) sbtn.onclick = () => { showRuleDetail(sibling); renderRulesTable(); };
+  const bbtn = document.getElementById("btn-rule-build-preview");
+  if (bbtn) bbtn.onclick = () => buildSingle(r.rule_id, r.version, bbtn, false);
+}
+
+function renderRulesTable() {
+  const kw = (document.getElementById("rule-search")?.value || "").trim().toLowerCase();
+  const fam = document.getElementById("rule-family-filter")?.value || "";
+  const ver = document.getElementById("rule-version-filter")?.value || "";
+  const filtered = cachedRules.filter(r => {
+    if (fam === "B001" && r.rule_id !== "B001") return false;
+    if (fam === "R" && !String(r.rule_id).startsWith("R")) return false;
+    if (ver && r.version !== ver) return false;
+    if (kw) {
+      const hay = `${r.rule_id} ${r.version} ${r.title||""} ${r.raw_text||""}`.toLowerCase();
+      if (!hay.includes(kw)) return false;
+    }
+    return true;
+  });
+  const tb = document.querySelector("#rules-table tbody");
+  tb.innerHTML = "";
+  if (!filtered.length) {
+    tb.innerHTML = `<tr><td colspan="5" class="muted" style="text-align:center;padding:18px;">暂无匹配规则（可先点击顶部「导入全部规则」或调整筛选条件）</td></tr>`;
+    return;
+  }
+  filtered.forEach(r => {
+    const key = `${r.rule_id}@${r.version}`;
+    const job = latestJobByRule[key];
+    const stHtml = job
+      ? `<span class="tag ${escapeHtml(job.status)}" title="${escapeHtml(job.job_id||"")}">${escapeHtml(job.status)}</span>`
+      : `<span class="muted">未构建</span>`;
+    const tr = document.createElement("tr");
+    if (selectedRuleKey === key) tr.classList.add("active-row");
+    tr.innerHTML = `<td><strong>${escapeHtml(r.rule_id)}</strong></td>
+      <td><span class="tag">${escapeHtml(r.version)}</span></td>
+      <td>${stHtml}</td>
+      <td class="mono" title="${escapeHtml(r.source_sha256||"")}">${escapeHtml((r.source_sha256||"").slice(0,12))}…</td>
+      <td><div class="rowbtns" style="margin:0;gap:6px;">
+        <button class="secondary sm" type="button" data-act="view">展开原文</button>
+        <button class="sm" type="button" data-act="build">构建此规则</button>
+      </div></td>`;
+    tr.querySelector('[data-act="view"]').onclick = () => {
+      showRuleDetail(r);
+      renderRulesTable();
+    };
+    const bbtn = tr.querySelector('[data-act="build"]');
+    bbtn.onclick = () => buildSingle(r.rule_id, r.version, bbtn, false);
+    tb.appendChild(tr);
+  });
+}
+
+async function refreshRules(triggerBtn = null, userFeedback = false) {
+  const run = async () => {
+    const [res, jobsRes] = await Promise.all([api("/api/rules"), api("/api/build/jobs?batch_id=__all__")]);
+    cachedRules = res.rules || [];
+    const allJobs = (jobsRes && jobsRes.jobs) || [];
+    const map = {};
+    for (const j of allJobs) {
+      const k = `${j.rule_id}@${j.version}`;
+      const prev = map[k];
+      if (!prev || (j.created_at || "") >= (prev.created_at || "")) map[k] = j;
+    }
+    latestJobByRule = map;
+    document.getElementById("rules-stats").textContent =
+      `唯一 rule_id=${res.unique_rule_ids}；进阶 R*=${res.advanced_unique_rule_ids}；行数=${res.total_rows}`;
+    if (!selectedRuleKey && cachedRules.length) {
+      showRuleDetail(cachedRules[0]);
+    } else if (selectedRuleKey) {
+      const hit = cachedRules.find(r => `${r.rule_id}@${r.version}` === selectedRuleKey);
+      if (hit) showRuleDetail(hit);
+    }
+    renderRulesTable();
+    updatePipelineStepper();
+    if (userFeedback) {
+      toast(`已刷新规则列表：共 ${res.total_rows || 0} 条（唯一 rule_id=${res.unique_rule_ids || 0}）`);
+    }
+  };
+  if (userFeedback && triggerBtn) {
+    await withLockAndLoading("refresh_rules", triggerBtn, "刷新中…", run);
+  } else {
+    await run();
+  }
+}
+
+function shortDisplayPath(p) {
+  const s = String(p || "").replace(/\\/g, "/").trim();
+  if (!s) return "未记录";
+  const parts = s.split("/").filter(Boolean);
+  return parts.length > 3 ? parts.slice(-3).join("/") : s;
+}
+
+function escapeHtml(s){ return (s||"").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c])); }
+
+// ---- 构建状态：指定构建、历史批次切换、进度条与状态过滤 ----
+let activeStatusFilter = "";
+let cachedJobs = [];
+
+async function buildSingle(ruleId = null, version = null, triggerBtn = null, switchToBuilds = false) {
+  const lockKey = ruleId ? `build_${ruleId}_${version}` : "build_single";
+  const btns = triggerBtn ? [triggerBtn] : [document.getElementById("btn-build-one")];
+  await withLockAndLoading(lockKey, btns, "构建中…", async () => {
+    const payload = (ruleId && version) ? { rule_id: ruleId, version } : {};
+    const res = await api("/api/build/single", { method:"POST", body: JSON.stringify(payload) });
+    if (switchToBuilds) showView("builds");
+    const box = document.getElementById("build-msg");
+    const j = res.job || {};
+    const builtRid = j.rule_id || res.rule_id || ruleId || "";
+    const builtVer = j.version || res.version || version || "";
+    const targetLabel = `${builtRid}@${builtVer}`;
+    if (res.ok) {
+      if (j.rule_id && j.version) latestJobByRule[`${j.rule_id}@${j.version}`] = j;
+      box.innerHTML = `<div class="okbox">
+        <div><strong>单条构建成功（仅此 1 条）</strong> · ${escapeHtml(targetLabel)} · job=<span class="mono">${escapeHtml(res.job_id||"")}</span></div>
+        <div class="muted" style="margin-top:4px;" title="${escapeHtml(res.artifact_dir||"")}">产物目录：<span class="mono">${escapeHtml(shortDisplayPath(res.artifact_dir||""))}</span> · SHA：<span class="mono">${escapeHtml(shortSha(res.artifact_sha256))}</span></div>
+        <details class="json-details"><summary>查看原始构建 JSON</summary><pre>${escapeHtml(JSON.stringify(res.job,null,2))}</pre></details>
+      </div>`;
+      if (!switchToBuilds) {
+        const ruleMsg = document.getElementById("import-result");
+        if (ruleMsg) {
+          ruleMsg.innerHTML = `<div class="okbox" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+            <span><strong>单条构建完成</strong>：仅构建 <strong>${escapeHtml(targetLabel)}</strong>（共 1 条）· job=<span class="mono">${escapeHtml(res.job_id||"")}</span> · SHA=<span class="mono">${escapeHtml(shortSha(res.artifact_sha256))}</span></span>
+            <button type="button" class="ghost sm" id="btn-goto-single-builds">去构建台账查看</button>
+          </div>`;
+          const gbtn = document.getElementById("btn-goto-single-builds");
+          if (gbtn) gbtn.onclick = () => { showView("builds"); refreshJobs(false, null, false, "__single__"); };
+        }
+        renderRulesTable();
+        updatePipelineStepper();
+      }
+      toast(`单条构建完成：${targetLabel}`);
+    } else {
+      box.innerHTML = `<div class="errbox">构建失败对象：${escapeHtml(res.job_id||"?")} 原因：${escapeHtml(res.error_code||res.error||"")}；可继续：修正后重试
+        <details class="json-details"><summary>查看错误详情 JSON</summary><pre>${escapeHtml(JSON.stringify(res,null,2))}</pre></details></div>`;
+      if (!switchToBuilds) {
+        const ruleMsg = document.getElementById("import-result");
+        if (ruleMsg) {
+          ruleMsg.innerHTML = `<div class="errbox">单条构建失败（${escapeHtml(targetLabel)}）：${escapeHtml(res.error_code||res.error||"")}</div>`;
+        }
+        renderRulesTable();
+      }
+      toast(`构建失败：${res.error_code || res.error || "未知错误"}`);
+    }
+    if (switchToBuilds) {
+      await refreshJobs(false, null, false, "__single__");
+    } else {
+      await refreshJobs(false);
+    }
+  });
+}
+
+async function batchStart(triggerBtn) {
+  await withLockAndLoading("batch_start", triggerBtn, "启动中…", async () => {
+    const res = await api("/api/build/batch/start", { method:"POST", body:"{}" });
+    if (res.ok === false) {
+      toast(res.error || "批量构建启动失败");
+    } else {
+      toast("批量开始 " + (res.job_count||0));
+      const bsel = document.getElementById("batch-select");
+      if (bsel && res.batch_id) bsel.value = "";
+    }
+    await refreshJobs(false);
+    pollJobs();
+  });
+}
+
+async function batchInterrupt(triggerBtn) {
+  await withLockAndLoading("batch_interrupt", triggerBtn, "中断中…", async () => {
+    const res = await api("/api/build/batch/interrupt", { method:"POST", body:"{}" });
+    document.getElementById("build-msg").innerHTML = `<div class="errbox">已触发中断：killed=${res.killed_process}
+      <details class="json-details"><summary>查看中断结果 JSON</summary><pre>${escapeHtml(JSON.stringify(res,null,2))}</pre></details></div>`;
+    await refreshJobs(false);
+  });
+}
+
+async function batchResume(triggerBtn) {
+  await withLockAndLoading("batch_resume", triggerBtn, "续跑中…", async () => {
+    const res = await api("/api/build/batch/resume", { method:"POST", body:"{}" });
+    toast("续跑 " + (res.resume_count||0) + "，保留已完成 " + (res.kept_built_count||0));
+    await refreshJobs(false);
+    pollJobs();
+  });
+}
+
+async function injectBad(triggerBtn) {
+  await withLockAndLoading("inject_bad", triggerBtn, "注入中…", async () => {
+    const res = await api("/api/build/inject_bad", { method:"POST", body:"{}" });
+    document.getElementById("build-msg").innerHTML = `<div class="errbox"><strong>构建失败</strong>
+      <div>失败对象：${escapeHtml(res.failed_object||res.job_id||"")}</div>
+      <div>错误码：${escapeHtml(res.error_code||"")}</div>
+      <div>失败步骤：${escapeHtml(res.failed_step||"build")}</div>
+      <div>可继续：${escapeHtml(res.next_action||"幂等重试")}</div></div>`;
+    activeStatusFilter = "failed";
+    syncBuildStatusPills();
+    await refreshJobs(false);
+    refreshExceptions();
+  });
+}
+
+let pollTimer=null;
+function pollJobs(){
+  if (pollTimer) clearInterval(pollTimer);
+  pollTimer = setInterval(() => refreshJobs(false), 1500);
+}
+
+function syncBuildStatusPills() {
+  document.querySelectorAll("#build-status-pills button").forEach(b => {
+    b.classList.toggle("active", (b.dataset.status || "") === activeStatusFilter);
+  });
+}
+
+function updateBuildProgress(c) {
+  const bar = document.getElementById("build-progress-bar");
+  if (!bar) return;
+  const total = Number(c.total || 0);
+  if (!total) {
+    bar.innerHTML = "";
+    return;
+  }
+  const segs = [
+    ["built", "seg-built"],
+    ["running", "seg-running"],
+    ["interrupted", "seg-interrupted"],
+    ["failed", "seg-failed"],
+    ["pending", "seg-pending"],
+  ];
+  bar.innerHTML = segs
+    .filter(([k]) => (c[k] || 0) > 0)
+    .map(([k, cls]) => `<div class="${cls}" style="width:${((c[k] / total) * 100).toFixed(2)}%" title="${k}: ${c[k]}"></div>`)
+    .join("");
+}
+
+function renderJobsTable() {
+  const list = activeStatusFilter ? cachedJobs.filter(j => j.status === activeStatusFilter) : cachedJobs;
+  const tb = document.querySelector("#jobs-table tbody");
+  const empty = document.getElementById("build-empty");
+  tb.innerHTML = "";
+  if (!list.length) {
+    if (empty) empty.style.display = "block";
+    return;
+  }
+  if (empty) empty.style.display = "none";
+  list.forEach(j => {
+    const tr = document.createElement("tr");
+    const errText = j.error_code ? `${j.error_code}${j.error_message ? " · " + String(j.error_message).slice(0, 60) : ""}` : "";
+    const artName = j.artifact_dir ? String(j.artifact_dir).split("/").slice(-2).join("/") : "";
+    const shaCell = j.artifact_sha256
+      ? `<div class="mono" title="${escapeHtml(j.artifact_dir||"")}">${escapeHtml(artName ? artName + " · " : "")}${escapeHtml(j.artifact_sha256.slice(0,12))}…
+         <button type="button" class="copy-btn sm" data-copy-sha="${escapeHtml(j.artifact_sha256)}">复制 SHA</button></div>`
+      : `<span class="muted">—</span>`;
+    tr.innerHTML = `<td class="mono">${escapeHtml(j.job_id)}</td>
+      <td>${escapeHtml((j.rule_id||"") + "@" + (j.version||""))}</td>
+      <td><span class="tag ${escapeHtml(j.status)}">${escapeHtml(j.status)}</span></td>
+      <td title="${escapeHtml(j.error_message||"")}">${escapeHtml(errText)}</td>
+      <td>${shaCell}</td>
+      <td>${j.status==="failed"?`<button type="button" class="sm" data-retry="${escapeHtml(j.job_id)}">幂等重试</button>`:""}</td>`;
+    const copyBtn = tr.querySelector("button[data-copy-sha]");
+    if (copyBtn) copyBtn.onclick = () => copyText(copyBtn.dataset.copySha);
+    const btn = tr.querySelector("button[data-retry]");
+    if (btn) btn.onclick = () => withLockAndLoading("retry_" + j.job_id, btn, "重试中…", async () => {
+      const r = await api("/api/build/retry/" + j.job_id, { method:"POST", body:"{}" });
+      toast("重试 -> " + (r.new_job_id||r.error));
+      await refreshJobs(false);
+    });
+    tb.appendChild(tr);
+  });
+}
+
+async function refreshJobs(failedOnly, triggerBtn = null, userFeedback = false, forceBatch = null) {
+  const run = async () => {
+    if (failedOnly === true) {
+      activeStatusFilter = "failed";
+      syncBuildStatusPills();
+    }
+    const bsel = document.getElementById("batch-select");
+    if (bsel && forceBatch !== null) {
+      if (![...bsel.options].some(o => o.value === forceBatch)) {
+        const opt = document.createElement("option");
+        opt.value = forceBatch;
+        opt.textContent = forceBatch === "__single__" ? "单条构建记录" : forceBatch;
+        bsel.appendChild(opt);
+      }
+      bsel.value = forceBatch;
+    }
+    const chosenBatch = forceBatch !== null ? forceBatch : (bsel ? bsel.value : "");
+    const q = new URLSearchParams();
+    if (failedOnly) q.set("failed_only", "1");
+    if (chosenBatch) q.set("batch_id", chosenBatch);
+    const res = await api("/api/build/jobs?" + q.toString());
+    cachedJobs = res.jobs || [];
+    if (bsel) {
+      const prev = chosenBatch || bsel.value;
+      let batches = res.batches;
+      if (!batches) {
+        const seen = new Map();
+        for (const j of cachedJobs) {
+          if (!j.batch_id) continue;
+          if (!seen.has(j.batch_id)) seen.set(j.batch_id, { batch_id: j.batch_id, total: 0, built: 0 });
+          const item = seen.get(j.batch_id);
+          item.total += 1;
+          if (j.status === "built") item.built += 1;
+        }
+        batches = [...seen.values()];
+      }
+      const singleLabel = res.single_count != null ? `单条构建记录（${res.single_count}条）` : "单条构建记录";
+      let opts = `<option value="">默认批次（${res.batch_id === "__single__" ? "单条构建记录" : (res.batch_id || "全部")}）</option>` +
+        `<option value="__single__">${escapeHtml(singleLabel)}</option>` +
+        `<option value="__all__">全部历史任务</option>`;
+      opts += batches.map(b => `<option value="${escapeHtml(b.batch_id)}">${escapeHtml(b.batch_id)} · built ${b.built||0}/${b.total||0}</option>`).join("");
+      bsel.innerHTML = opts;
+      if (prev && [...bsel.options].some(o => o.value === prev)) bsel.value = prev;
+    }
+    const c = res.counts || {};
+    const pct = c.total ? Math.round(((c.built || 0) / c.total) * 100) : 0;
+    updateBuildProgress(c);
+    const scopeText = res.batch_id === "__single__" ? "单条构建记录" : `batch=${res.batch_id||"全部"}`;
+    document.getElementById("build-counts").textContent =
+      `${scopeText} · 完成度=${pct}% · built=${c.built||0} failed=${c.failed||0} pending=${c.pending||0} interrupted=${c.interrupted||0} running=${c.running||0} total=${c.total||0}`;
+    if (!res.batch_running && pollTimer) { clearInterval(pollTimer); pollTimer=null; }
+    for (const j of cachedJobs) {
+      const k = `${j.rule_id}@${j.version}`;
+      const prev = latestJobByRule[k];
+      if (!prev || (j.created_at || "") >= (prev.created_at || "")) latestJobByRule[k] = j;
+    }
+    renderJobsTable();
+    if (cachedRules.length) renderRulesTable();
+    updatePipelineStepper();
+    if (userFeedback) {
+      toast(`已刷新构建台账：${scopeText}，共 ${c.total || 0} 条`);
+    }
+  };
+  if (userFeedback && triggerBtn) {
+    await withLockAndLoading("refresh_jobs", triggerBtn, "刷新中…", run);
+  } else {
+    await run();
+  }
+}
+
+function runOptionLabel(r) {
+  const n = (r.prediction_count == null) ? "" : ` · ${r.prediction_count}条`;
+  return `${r.run_id} · ${(r.artifact_sha256||"").slice(0,8)} · ${r.note||""}${n}`;
+}
+
+function pickRunByNotes(runs, notes) {
+  for (const note of notes) {
+    const hits = (runs || []).filter(r => (r.note || "") === note && (r.prediction_count || 0) > 0);
+    if (hits.length) {
+      hits.sort((a, b) => (b.prediction_count || 0) - (a.prediction_count || 0));
+      return hits[0];
+    }
+  }
+  return null;
+}
+
+let cachedRuns = [];
+
+function normalizeInputPath(pth) {
+  let s = String(pth || "").trim().replace(/\\/g, "/");
+  s = s.replace(/\/{2,}/g, "/");
+  if (s.length > 1) s = s.replace(/\/+$/, "");
+  const abs = s.startsWith("/");
+  const parts = [];
+  for (const seg of s.split("/")) {
+    if (!seg || seg === ".") continue;
+    if (seg === "..") {
+      if (parts.length && parts[parts.length - 1] !== "..") parts.pop();
+      else if (!abs) parts.push(seg);
+      continue;
+    }
+    parts.push(seg);
+  }
+  return (abs ? "/" : "") + parts.join("/");
+}
+
+function pathsReferSameInput(a, b) {
+  const na = normalizeInputPath(a);
+  const nb = normalizeInputPath(b);
+  if (!na || !nb) return false;
+  if (na === nb) return true;
+  const aAbs = na.startsWith("/");
+  const bAbs = nb.startsWith("/");
+  if (aAbs === bAbs) return false;
+  const abs = aAbs ? na : nb;
+  const rel = (aAbs ? nb : na).replace(/^\.\//, "");
+  if (!rel.includes("/")) return false;
+  return abs.endsWith("/" + rel);
+}
+
+function sameEvalSet(a, b) {
+  if (!a || !b) return false;
+  const ca = Number(a.prediction_count || 0);
+  const cb = Number(b.prediction_count || 0);
+  if (ca !== cb || ca <= 0) return false;
+  return pathsReferSameInput(a.input_path, b.input_path);
+}
+
+function findRun(id) {
+  if (!id) return null;
+  return (cachedRuns || []).find(r => r.run_id === id) || null;
+}
+
+function pickComparableCandidate(runs, base) {
+  if (!base) return null;
+  const named = pickRunByNotes(runs, ["candidate_bad_protected", "real_infer_candidate_bad_protected", "candidate_v3_public64"]);
+  if (named && named.run_id !== base.run_id && sameEvalSet(base, named) && named.artifact_sha256 !== base.artifact_sha256) return named;
+  const matches = (runs || []).filter(r => r.run_id !== base.run_id && sameEvalSet(base, r));
+  const differs = (r) => (r.artifact_sha256 && base.artifact_sha256 && r.artifact_sha256 !== base.artifact_sha256) ? 1 : 0;
+  matches.sort((a, b) => {
+    if (differs(b) !== differs(a)) return differs(b) - differs(a);
+    return String(b.created_at || "").localeCompare(String(a.created_at || ""));
+  });
+  return matches[0] || null;
+}
+
+function pickDefaultComparePair(runs) {
+  const list = runs || [];
+  const presets = [
+    [["baseline_protected", "real_infer_baseline_protected"], ["candidate_bad_protected", "real_infer_candidate_bad_protected"]],
+    [["baseline_public64"], ["candidate_v3_public64"]],
+  ];
+  for (const [bNotes, cNotes] of presets) {
+    const base = pickRunByNotes(list, bNotes);
+    const cand = pickRunByNotes(list, cNotes);
+    if (base && cand && base.run_id !== cand.run_id && sameEvalSet(base, cand) &&
+        base.artifact_sha256 && cand.artifact_sha256 && base.artifact_sha256 !== cand.artifact_sha256) {
+      return { base, cand };
+    }
+  }
+  const pairs = [];
+  for (const b of list) {
+    for (const c of list) {
+      if (b.run_id === c.run_id) continue;
+      if (!sameEvalSet(b, c)) continue;
+      if (!b.artifact_sha256 || !c.artifact_sha256 || b.artifact_sha256 === c.artifact_sha256) continue;
+      const bScore = /baseline/i.test(b.note || "") ? 10 : 0;
+      const cScore = /candidate|bad|v3/i.test(c.note || "") ? 10 : (/baseline/i.test(c.note || "") ? -5 : 0);
+      const cnt = Number(b.prediction_count || 0);
+      pairs.push({ base: b, cand: c, score: (bScore + cScore) * 1000 + cnt });
+    }
+  }
+  pairs.sort((x, y) => y.score - x.score);
+  if (pairs.length) return { base: pairs[0].base, cand: pairs[0].cand };
+  const base = pickRunByNotes(list, ["baseline_protected", "real_infer_baseline_protected", "baseline_public64"]) || list[0] || null;
+  const cand = pickComparableCandidate(list, base);
+  return { base, cand };
+}
+
+function runBrief(r) {
+  if (!r) return "未选择";
+  const n = (r.prediction_count == null) ? "?" : r.prediction_count;
+  return `${r.run_id}（${r.note || "无备注"}，${n} 条）`;
+}
+
+function compareSelectionState() {
+  const a = document.getElementById("cmp-a").value;
+  const b = document.getElementById("cmp-b").value;
+  const ra = findRun(a);
+  const rb = findRun(b);
+  if (!ra) return { ok: false, kind: "no_base", ra, rb };
+  if (!rb) return { ok: false, kind: "no_cand", ra, rb };
+  if (ra.run_id === rb.run_id) return { ok: false, kind: "same_run", ra, rb };
+  if (!sameEvalSet(ra, rb)) return { ok: false, kind: "mismatch", ra, rb };
+  return { ok: true, kind: "same_set", ra, rb };
+}
+
+function renderCompareGuard() {
+  const box = document.getElementById("compare-guard");
+  const st = compareSelectionState();
+  if (!box) return st.ok;
+  if (st.ok) {
+    const n = st.ra.prediction_count;
+    box.innerHTML = `<div class="okbox" id="compare-same-set">两侧为同一评测集（各 ${n} 条，输入文件相同），可以比较回归数。</div>`;
+    return true;
+  }
+  let title = "两侧不是同一评测集，不可直接对比回归数";
+  let extra = "";
+  if (st.kind === "no_cand") {
+    title = "没有与基线同一评测集的候选运行，未自动对比";
+    extra = "当前仅检测到不同样本集的运行记录，未自动执行对比。请选择同一评测集的候选运行后再点击「标准比较」。";
+  } else if (st.kind === "same_run") {
+    title = "两侧是同一次运行，不是版本对比";
+  } else if (st.kind === "no_base") {
+    title = "未选择基线运行，无法比较";
+  }
+  const line = (label, r) => r
+    ? `<div class="warn-detail" title="${escapeHtml(r.input_path || "")}">${label}：${escapeHtml(runBrief(r))}<br>数据集：${escapeHtml(shortDisplayPath(r.input_path))}</div>`
+    : `<div class="warn-detail">${label}：（未选择同样本候选）</div>`;
+  box.innerHTML = `<div class="warnbox" id="compare-mismatch-warning" data-kind="${st.kind}">
+    <div class="warn-title">⚠ ${title}</div>
+    ${line("基线", st.ra)}
+    ${line("候选", st.rb)}
+    ${extra ? `<div class="warn-detail">${escapeHtml(extra)}</div>` : ""}
+  </div>`;
+  return false;
+}
+
+function clearMisleadingCompareResult() {
+  const el = document.getElementById("compare-result");
+  if (!el) return;
+  const t = el.innerText || "";
+  if (/regressed|removed|standard_counts|label_diff_counts|回归|差异/.test(t)) el.innerHTML = "";
+}
+
+function onCompareSelectionChange() {
+  const ok = renderCompareGuard();
+  if (!ok) clearMisleadingCompareResult();
+}
+
+function shortSha(s) {
+  s = String(s || "");
+  return s ? s.slice(0, 12) : "—";
+}
+
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    toast("已复制完整 SHA");
+    return true;
+  } catch (e) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch {}
+    ta.remove();
+    toast(ok ? "已复制完整 SHA" : "复制失败，请展开完整路径与哈希手动复制");
+    return ok;
+  }
+}
+
+function renderActivePointer(ptr, dbActive) {
+  const box = document.getElementById("active-box");
+  if (!box) return;
+  const wasOpen = !!box.querySelector("details[open]");
+  const p = (ptr && Object.keys(ptr).length) ? ptr : (dbActive || {});
+  lastActivePointer = p;
+  if (!Object.keys(p).length) {
+    box.innerHTML = '<div class="active-bar"><span class="lbl">活动指针</span><span>无记录</span></div>';
+    return;
+  }
+  const activeSha = p.active_sha256 || p.artifact_sha256 || "";
+  let activeName = p.active;
+  if (!activeName && activeSha) {
+    if (activeSha === p.candidate_sha256) activeName = "candidate";
+    else if (activeSha === p.baseline_sha256) activeName = "baseline";
+  }
+  activeName = activeName || "未知";
+  const pillCls = activeName === "candidate" ? "cand" : (activeName === "baseline" ? "base" : "");
+  const gate = p.gate_promotion_eligible;
+  let gateHtml = '<span class="pill">未记录</span>';
+  if (gate === true) gateHtml = '<span class="pill ok">可晋升 · gate_promotion_eligible=true</span>';
+  else if (gate === false) gateHtml = '<span class="pill bad">不可晋升 · gate_promotion_eligible=false</span>';
+  const rows = [];
+  const fields = [
+    ["active", p.active],
+    ["active_sha256", p.active_sha256 || p.artifact_sha256],
+    ["baseline_sha256", p.baseline_sha256],
+    ["candidate_sha256", p.candidate_sha256],
+    ["gate_promotion_eligible", p.gate_promotion_eligible],
+    ["baseline_dir", p.baseline_dir],
+    ["candidate_dir", p.candidate_dir || p.artifact_dir],
+  ];
+  for (const [k, v] of fields) {
+    if (v === undefined || v === null || v === "") continue;
+    rows.push(`<div class="kv-row"><span class="lbl">${escapeHtml(k)}</span><span class="v">${escapeHtml(String(v))}</span></div>`);
+  }
+  box.innerHTML = `
+    <div class="active-bar" id="active-status-bar">
+      <div class="kv"><span class="lbl">当前激活</span> <span class="pill ${pillCls}" id="active-name">${escapeHtml(String(activeName))}</span></div>
+      <div class="kv"><span class="lbl">活动 SHA</span> <span class="mono" id="active-short-sha" title="${escapeHtml(activeSha)}">${escapeHtml(shortSha(activeSha))}</span>
+        ${activeSha ? `<button type="button" class="copy-btn" id="btn-copy-active-sha">复制完整 SHA</button>` : ""}
+      </div>
+      <div class="kv"><span class="lbl">门禁状态</span> ${gateHtml}</div>
+    </div>
+    <details class="active-paths" id="active-paths">
+      <summary>完整路径与哈希</summary>
+      ${rows.join("")}
+    </details>`;
+  const det = box.querySelector("details");
+  if (det && wasOpen) det.open = true;
+  const btn = document.getElementById("btn-copy-active-sha");
+  if (btn) btn.onclick = async () => {
+    const ok = await copyText(activeSha);
+    btn.textContent = ok ? "已复制" : "复制失败";
+    setTimeout(() => { btn.textContent = "复制完整 SHA"; }, 2000);
+  };
+}
+
+async function refreshRunsSelects(preloaded) {
+  const res = preloaded ? { runs: preloaded } : await api("/api/runs");
+  const runs = res.runs || [];
+  cachedRuns = runs;
+  for (const id of ["run-select", "cmp-a", "cmp-b"]) {
+    const sel = document.getElementById(id);
+    const cur = sel.value;
+    let html = "";
+    if (id === "cmp-b") html += '<option value="">（未选择同样本候选）</option>';
+    html += runs.map(r => `<option value="${escapeHtml(r.run_id)}">${escapeHtml(runOptionLabel(r))}</option>`).join("");
+    sel.innerHTML = html;
+    if (cur && [...sel.options].some(o => o.value === cur)) sel.value = cur;
+    else if (id === "cmp-b") sel.value = "";
+  }
+  const act = await api("/api/active");
+  renderActivePointer(act.pointer, act.db_active);
+  updatePipelineStepper();
+  return runs;
+}
+
+async function ensureCompareView() {
+  const runs = await refreshRunsSelects();
+  const { base, cand } = pickDefaultComparePair(runs);
+  const selA = document.getElementById("cmp-a");
+  const selB = document.getElementById("cmp-b");
+  if (base) selA.value = base.run_id;
+  selB.value = cand ? cand.run_id : "";
+  const comparable = renderCompareGuard();
+  const result = document.getElementById("compare-result");
+  if (!comparable) {
+    clearMisleadingCompareResult();
+    return;
+  }
+  if (selA.value && selB.value && selA.value !== selB.value && !(result && result.innerText.trim())) {
+    await doCompare();
+  }
+}
+
+// ---- 审核证据：三区联动、材料直切、Canvas 标签防遮挡、↑/↓ 键盘切换 ----
+async function ensureEvidenceView() {
+  const box = document.getElementById("unit-list");
+  const hasItems = !!(box && box.querySelectorAll(".list-item").length);
+  const runs = await refreshRunsSelects();
+  if (hasItems) return;
+  const chosen = pickRunByNotes(runs, ["baseline_public64"]);
+  if (!chosen) {
+    const fallback = (runs || []).filter(r => (r.prediction_count || 0) > 0 && (r.note || "") !== "post-activate");
+    fallback.sort((a, b) => (b.prediction_count || 0) - (a.prediction_count || 0));
+    if (!fallback.length) return;
+    document.getElementById("run-select").value = fallback[0].run_id;
+  } else {
+    document.getElementById("run-select").value = chosen.run_id;
+  }
+  await refreshPredictions();
+  const first = document.querySelector("#unit-list .list-item");
+  if (first) first.click();
+}
+
+async function loadDefaultRun(triggerBtn) {
+  await withLockAndLoading("load_default_run", triggerBtn, "加载中…", async () => {
+    const runs = await refreshRunsSelects();
+    const existing = pickRunByNotes(runs, ["baseline_public64"]);
+    if (existing) {
+      document.getElementById("run-select").value = existing.run_id;
+      await refreshPredictions();
+      const first = document.querySelector("#unit-list .list-item");
+      if (first) first.click();
+      toast("复用已有 baseline_public64 " + existing.run_id);
+      return;
+    }
+    const loaded = await api("/api/runs/load_predictions", {
+      method:"POST",
+      body: JSON.stringify({
+        predictions: "./结果/predictions.jsonl",
+        artifacts: "./baseline",
+        note: "baseline_public64"
+      })
+    });
+    toast("加载预测 " + (loaded.count||0));
+    await refreshRunsSelects();
+    document.getElementById("run-select").value = loaded.run_id;
+    await refreshPredictions();
+    const first = document.querySelector("#unit-list .list-item");
+    if (first) first.click();
+  });
+}
+
+async function refreshPredictions(selectUnitId = null) {
+  const runId = document.getElementById("run-select").value;
+  if (!runId) return;
+  const rule = document.getElementById("filter-rule").value.trim();
+  const label = document.getElementById("filter-label").value;
+  const q = new URLSearchParams();
+  if (rule) q.set("rule_id", rule);
+  if (label) q.set("label", label);
+  const res = await api(`/api/runs/${runId}/predictions?${q}`);
+  const preds = res.predictions || [];
+  const counts = { pass: 0, reject: 0, ambiguous: 0 };
+  preds.forEach(p => { if (p.label in counts) counts[p.label]++; });
+  const statsEl = document.getElementById("unit-stats");
+  if (statsEl) statsEl.textContent = `（${preds.length} 条 · pass ${counts.pass} / reject ${counts.reject} / ambiguous ${counts.ambiguous}）`;
+
+  const box = document.getElementById("unit-list");
+  box.innerHTML = "";
+  let targetItem = null;
+  preds.forEach(p => {
+    const div = document.createElement("div");
+    div.className = "list-item";
+    div.dataset.unitId = p.unit_id;
+    div.innerHTML = `<div class="mono">${escapeHtml(p.unit_id.slice(0,14))}…</div>
+      <div>${escapeHtml(p.rule_id)}@${escapeHtml(p.rule_version)} <span class="tag ${escapeHtml(p.label)}">${escapeHtml(p.label)}</span></div>`;
+    div.onclick = () => {
+      box.querySelectorAll(".list-item").forEach(x => x.classList.remove("active"));
+      div.classList.add("active");
+      showUnit(runId, p.unit_id);
+    };
+    box.appendChild(div);
+    if (selectUnitId && p.unit_id === selectUnitId) targetItem = div;
+  });
+  if (targetItem) {
+    targetItem.click();
+    targetItem.scrollIntoView({ block: "center" });
+    targetItem.classList.add("jump-flash");
+  }
+}
+
+let currentEvidence = [];
+let currentMaterials = [];
+let activeEvidenceIdx = 0;
+let activeMaterialKey = null; // `${material_id}:${page_index}`
+let canvasZoomMode = "fit"; // "fit" or number scale (e.g. 1.0)
+let imgCache = {};
+
+function renderMaterialTabs() {
+  const box = document.getElementById("material-tabs");
+  if (!box) return;
+  if (!currentMaterials.length) {
+    box.innerHTML = "";
+    return;
+  }
+  box.innerHTML = currentMaterials.map((m, i) => {
+    const pageIdx = m.page_index ?? 1;
+    const key = `${m.material_id}:${pageIdx}`;
+    const isAct = activeMaterialKey ? (activeMaterialKey === key) : (i === 0);
+    const label = `${m.role || "材料"} · p${pageIdx} (${(m.material_id||"").slice(0,6)})`;
+    return `<button type="button" class="${isAct ? "active" : ""}" data-mat-key="${escapeHtml(key)}">${escapeHtml(label)}</button>`;
+  }).join("");
+  box.querySelectorAll("button[data-mat-key]").forEach(btn => {
+    btn.onclick = () => {
+      activeMaterialKey = btn.dataset.matKey;
+      const [mid, pidx] = activeMaterialKey.split(":");
+      const hitIdx = currentEvidence.findIndex(e => e.material_id === mid && String(e.page_index ?? 1) === pidx);
+      if (hitIdx >= 0) {
+        activeEvidenceIdx = hitIdx;
+        drawEvidence(hitIdx, false);
+      } else {
+        const mat = currentMaterials.find(m => `${m.material_id}:${m.page_index ?? 1}` === activeMaterialKey) || currentMaterials[0];
+        drawMaterialOnly(mat);
+      }
+      renderMaterialTabs();
+      highlightActiveEvidenceItem();
+    };
+  });
+}
+
+function highlightActiveEvidenceItem() {
+  const items = document.querySelectorAll("#evidence-list .evidence-item");
+  items.forEach((el, idx) => el.classList.toggle("active", idx === activeEvidenceIdx));
+}
+
+function setCanvasZoom(mode) {
+  canvasZoomMode = mode;
+  const pct = document.getElementById("zoom-pct");
+  if (pct) pct.textContent = mode === "fit" ? "适应" : `${Math.round(Number(mode) * 100)}%`;
+  if (currentEvidence.length && activeEvidenceIdx >= 0 && activeEvidenceIdx < currentEvidence.length) {
+    drawEvidence(activeEvidenceIdx, false);
+  } else if (currentMaterials.length) {
+    const mat = currentMaterials.find(m => `${m.material_id}:${m.page_index ?? 1}` === activeMaterialKey) || currentMaterials[0];
+    drawMaterialOnly(mat);
+  }
+}
+
+function stepCanvasZoom(delta) {
+  const cur = canvasZoomMode === "fit" ? 0.8 : Number(canvasZoomMode);
+  const next = Math.min(2.5, Math.max(0.3, Math.round((cur + delta) * 10) / 10));
+  setCanvasZoom(next);
+}
+
+async function loadImage(url) {
+  let img = imgCache[url];
+  if (!img) {
+    img = new Image();
+    img.crossOrigin = "anonymous";
+    await new Promise((resolve, reject) => { img.onload=resolve; img.onerror=reject; img.src=url; });
+    imgCache[url] = img;
+  }
+  return img;
+}
+
+function drawCanvasLabel(ctx, text, x, y, bgColor, fgColor, canvasW, canvasH) {
+  ctx.font = "600 13px ui-sans-serif, system-ui, sans-serif";
+  const padX = 6, h = 20;
+  const tw = Math.ceil(ctx.measureText(text).width);
+  const w = Math.min(canvasW - 8, tw + padX * 2);
+  const clampedX = Math.max(4, Math.min(x, canvasW - w - 4));
+  const clampedY = Math.max(4, Math.min(y, canvasH - h - 4));
+  ctx.fillStyle = bgColor;
+  ctx.fillRect(clampedX, clampedY, w, h);
+  ctx.strokeStyle = "rgba(255,255,255,0.22)";
+  ctx.lineWidth = 1;
+  ctx.strokeRect(clampedX, clampedY, w, h);
+  ctx.fillStyle = fgColor;
+  ctx.textBaseline = "middle";
+  ctx.fillText(text, clampedX + padX, clampedY + h / 2, w - padX * 2);
+}
+
+async function drawMaterialOnly(mat) {
+  if (!mat) { clearCanvas(); return; }
+  const url = "/api/media?path=" + encodeURIComponent(mat.relative_path);
+  const img = await loadImage(url);
+  const canvas = document.getElementById("evCanvas");
+  const wrap = document.getElementById("canvasWrap");
+  const ctx = canvas.getContext("2d");
+  let scale = 1;
+  if (canvasZoomMode === "fit") {
+    const availW = Math.max(360, (wrap?.clientWidth || 720) - 18);
+    scale = Math.min(1, availW / img.width);
+  } else {
+    scale = Number(canvasZoomMode) || 1;
+  }
+  canvas.width = Math.round(img.width * scale);
+  canvas.height = Math.round(img.height * scale);
+  ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+  drawCanvasLabel(ctx, `page_index=${mat.page_index ?? 1} · material=${(mat.material_id||"").slice(0,12)}`, 8, 8, "rgba(11,18,32,0.85)", "#4ade80", canvas.width, canvas.height);
+}
+
+async function showUnit(runId, unitId) {
+  const d = await api(`/api/runs/${runId}/units/${unitId}`);
+  currentEvidence = d.evidence || [];
+  currentMaterials = d.materials || [];
+  activeEvidenceIdx = 0;
+  document.getElementById("explain-panel").innerHTML = `
+    <div class="okbox explain-compact">
+      <div><strong>1. 规则 ID / 版本：</strong>${escapeHtml(d.rule_id||"")} @ ${escapeHtml(d.rule_version||"")} · <span class="mono">${escapeHtml(unitId)}</span></div>
+      <div><strong>2. 规则原文：</strong><pre>${escapeHtml((d.rule_text||"").slice(0,800))}</pre></div>
+      <div><strong>3. 结论与理由：</strong><span class="tag ${escapeHtml(d.label||"")}">${escapeHtml(d.label||"")}</span> / ${escapeHtml(d.applicability||"")} · ${escapeHtml(d.reason_code||"")} · ${escapeHtml(d.reason_detail||"")}</div>
+      <div><strong>4. 材料 / 源页 / 区域：</strong>见下方材料页签、原图框选与右侧证据定位列表（点击切换高亮框）</div>
+      <div><strong>5. 产物版本 / 哈希：</strong>${escapeHtml(d.artifact_version||"")} · <span class="mono">${escapeHtml(d.artifact_sha256||"")}</span></div>
+    </div>`;
+  const elist = document.getElementById("evidence-list");
+  elist.innerHTML = "";
+  currentEvidence.forEach((e, idx) => {
+    const item = document.createElement("div");
+    item.className = "evidence-item";
+    item.innerHTML = `<div><strong>#${idx}</strong> <span class="tag">${escapeHtml("p" + (e.page_index ?? "?"))}</span> <span class="mono muted">${escapeHtml((e.material_id||"").slice(0,10))}…</span></div>
+      <div style="margin-top:4px;">${escapeHtml(e.fact||"")}</div>
+      <div class="mono muted" style="margin-top:2px;">bbox=${escapeHtml(JSON.stringify(e.normalized_xyxy || e.bbox || null))}</div>`;
+    item.onclick = () => drawEvidence(idx, true);
+    elist.appendChild(item);
+  });
+  if (currentEvidence.length) {
+    await drawEvidence(0, false);
+  } else if (currentMaterials.length) {
+    activeMaterialKey = `${currentMaterials[0].material_id}:${currentMaterials[0].page_index ?? 1}`;
+    renderMaterialTabs();
+    await drawMaterialOnly(currentMaterials[0]);
+  } else {
+    activeMaterialKey = null;
+    renderMaterialTabs();
+    clearCanvas();
+  }
+}
+
+function clearCanvas(){
+  const c = document.getElementById("evCanvas");
+  const ctx = c.getContext("2d");
+  c.width = 640; c.height = 240;
+  ctx.fillStyle = "#111"; ctx.fillRect(0,0,c.width,c.height);
+  ctx.fillStyle = "#888"; ctx.font = "14px sans-serif"; ctx.fillText("无证据框", 20, 40);
+}
+
+async function drawEvidence(idx, flash) {
+  const e = currentEvidence[idx];
+  if (!e) return;
+  activeEvidenceIdx = idx;
+  highlightActiveEvidenceItem();
+  const mat = currentMaterials.find(m => m.material_id === e.material_id) || currentMaterials[0];
+  if (!mat) { toast("无材料路径"); return; }
+  activeMaterialKey = `${mat.material_id}:${e.page_index ?? mat.page_index ?? 1}`;
+  renderMaterialTabs();
+
+  const url = "/api/media?path=" + encodeURIComponent(mat.relative_path);
+  const img = await loadImage(url);
+  const canvas = document.getElementById("evCanvas");
+  const wrap = document.getElementById("canvasWrap");
+  const ctx = canvas.getContext("2d");
+  let scale = 1;
+  if (canvasZoomMode === "fit") {
+    const availW = Math.max(360, (wrap?.clientWidth || 720) - 18);
+    scale = Math.min(1, availW / img.width);
+  } else {
+    scale = Number(canvasZoomMode) || 1;
+  }
+  canvas.width = Math.round(img.width * scale);
+  canvas.height = Math.round(img.height * scale);
+  ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+  // 同页其余证据画淡色参考框
+  currentEvidence.forEach((other, oidx) => {
+    if (oidx === idx) return;
+    if (other.material_id !== e.material_id || other.page_index !== e.page_index) return;
+    const ob = other.normalized_xyxy || other.bbox;
+    if (!ob || ob.length !== 4) return;
+    const [ox1, oy1, ox2, oy2] = ob;
+    ctx.save();
+    ctx.setLineDash([5, 4]);
+    ctx.strokeStyle = "rgba(96, 165, 250, 0.7)";
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(ox1 * canvas.width, oy1 * canvas.height, (ox2 - ox1) * canvas.width, (oy2 - oy1) * canvas.height);
+    ctx.restore();
+  });
+
+  // 当前高亮证据框 + 防遮挡标签
+  const box = e.normalized_xyxy || e.bbox;
+  if (box && box.length === 4) {
+    const [x1, y1, x2, y2] = box;
+    const rx = x1 * canvas.width, ry = y1 * canvas.height;
+    const rw = (x2 - x1) * canvas.width, rh = (y2 - y1) * canvas.height;
+    ctx.strokeStyle = "#ef4444";
+    ctx.lineWidth = 3;
+    ctx.strokeRect(rx, ry, rw, rh);
+    ctx.fillStyle = "rgba(239,68,68,.16)";
+    ctx.fillRect(rx, ry, rw, rh);
+    const labelText = `#${idx} ${(e.fact || "").slice(0, 36)}`;
+    const labelY = ry >= 28 ? ry - 24 : ry + 4;
+    drawCanvasLabel(ctx, labelText, rx, labelY, "rgba(11, 18, 32, 0.88)", "#fbbf24", canvas.width, canvas.height);
+  }
+  drawCanvasLabel(
+    ctx,
+    `page_index=${e.page_index} · material=${(e.material_id||"").slice(0,12)}`,
+    8, 8, "rgba(11, 18, 32, 0.85)", "#4ade80", canvas.width, canvas.height
+  );
+  if (flash) {
+    canvas.classList.remove("flash");
+    void canvas.offsetWidth;
+    canvas.classList.add("flash");
+  }
+}
+
+// 键盘 ↑ / ↓ 切换审核单元
+document.addEventListener("keydown", (ev) => {
+  const view = document.getElementById("view-evidence");
+  if (!view || !view.classList.contains("active")) return;
+  const tag = (document.activeElement && document.activeElement.tagName) || "";
+  if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
+  if (ev.key !== "ArrowDown" && ev.key !== "ArrowUp") return;
+  const items = [...document.querySelectorAll("#unit-list .list-item")];
+  if (!items.length) return;
+  ev.preventDefault();
+  const curIdx = items.findIndex(x => x.classList.contains("active"));
+  let nextIdx = curIdx < 0 ? 0 : (ev.key === "ArrowDown" ? Math.min(items.length - 1, curIdx + 1) : Math.max(0, curIdx - 1));
+  items[nextIdx].click();
+  items[nextIdx].scrollIntoView({ block: "nearest" });
+});
+
+// ---- 跨页深链跳转：版本比较 -> 审核证据 ----
+async function jumpToEvidence(runId, unitId) {
+  showView("evidence");
+  const runs = await refreshRunsSelects();
+  const sel = document.getElementById("run-select");
+  if (runId && runs.some(r => r.run_id === runId)) {
+    sel.value = runId;
+  }
+  document.getElementById("filter-rule").value = "";
+  document.getElementById("filter-label").value = "";
+  await refreshPredictions(unitId);
+  toast(`已跳转到审核单元 ${unitId.slice(0, 12)}…`);
+}
+
+function fmtMetric(v) {
+  if (v === null || v === undefined || Number.isNaN(Number(v))) return "—";
+  return Number(v).toFixed(4).replace(/\.?0+$/, "");
+}
+
+function renderUnitChipList(title, ids, runId, cls) {
+  if (!ids || !ids.length) return "";
+  return `<div style="margin-top:8px;">
+    <div class="muted">${escapeHtml(title)}（点击 unit_id 跳转查看证据原图，共 ${ids.length} 条）</div>
+    <div class="chip-list">${ids.map(uid => `<button type="button" class="id-chip ${cls}" onclick="jumpToEvidence('${escapeHtml(runId)}', '${escapeHtml(uid)}')">${escapeHtml(uid.slice(0,16))}…</button>`).join("")}</div>
+  </div>`;
+}
+
+// ---- 版本比较 / 激活 / 回滚 / 导出（KPI 卡片 + 差异表 + 折叠 JSON） ----
+async function doCompare(triggerBtn) {
+  await withLockAndLoading("do_compare", triggerBtn, "对比中…", async () => {
+    await refreshRunsSelects();
+    const comparable = renderCompareGuard();
+    if (!comparable) {
+      clearMisleadingCompareResult();
+      toast("两侧不是同一评测集，未执行标准比较");
+      return;
+    }
+    const a = document.getElementById("cmp-a").value;
+    const b = document.getElementById("cmp-b").value;
+    const res = await api("/api/compare", { method:"POST", body: JSON.stringify({ run_a:a, run_b:b }) });
+    const sc = res.standard_counts || {};
+    const ld = res.label_diff_counts || {};
+    const comp = res.comparison || {};
+    const bm = comp.baseline || {};
+    const cm = comp.candidate || {};
+    const diffRows = (res.label_diff_rows || []).filter(r => r.kind !== "unchanged");
+    const regIds = sc.regressed_ids || [];
+    const repIds = sc.repaired_ids || [];
+
+    const kpis = `
+      <div class="kpi-grid">
+        <div class="kpi-card ${Number(sc.regressed||0) > 0 ? "bad" : "ok"}"><div class="kpi-label">回归 (regressed)</div><div class="kpi-val">${sc.regressed ?? "—"}</div></div>
+        <div class="kpi-card ${Number(sc.repaired||0) > 0 ? "ok" : "acc"}"><div class="kpi-label">修复 (repaired)</div><div class="kpi-val">${sc.repaired ?? "—"}</div></div>
+        <div class="kpi-card ok"><div class="kpi-label">保持正确 (unchanged_correct)</div><div class="kpi-val">${sc.unchanged_correct ?? "—"}</div></div>
+        <div class="kpi-card"><div class="kpi-label">标签变化 / 未变</div><div class="kpi-val">${ld.changed ?? 0} / ${ld.unchanged ?? 0}</div></div>
+        <div class="kpi-card acc"><div class="kpi-label">基线 Q → 候选 Q</div><div class="kpi-val" style="font-size:1.1rem;">${fmtMetric(bm.quality)} → ${fmtMetric(cm.quality)}</div></div>
+      </div>`;
+
+    const diffTable = diffRows.length ? `
+      <div class="table-wrapper" style="max-block-size:240px;margin-top:8px;" tabindex="0" role="region" aria-label="标签差异明细">
+        <table>
+          <thead><tr><th>audit_unit_id</th><th>基线结论</th><th>候选结论</th><th>变化</th><th>联动</th></tr></thead>
+          <tbody>${diffRows.map(r => `<tr>
+            <td class="mono">${escapeHtml(r.unit_id)}</td>
+            <td><span class="tag ${escapeHtml(r.baseline_label||"")}">${escapeHtml(r.baseline_label||"—")}</span></td>
+            <td><span class="tag ${escapeHtml(r.candidate_label||"")}">${escapeHtml(r.candidate_label||"—")}</span></td>
+            <td>${escapeHtml(r.kind)}</td>
+            <td><button type="button" class="ghost sm" onclick="jumpToEvidence('${escapeHtml(b)}', '${escapeHtml(r.unit_id)}')">查看证据</button></td>
+          </tr>`).join("")}</tbody>
+        </table>
+      </div>` : `<div class="muted" style="margin-top:8px;">两侧单元级结论标签完全一致（changed=0）。</div>`;
+
+    document.getElementById("compare-result").innerHTML = `
+      <div class="panel" style="background:#0b1220;margin-top:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <strong>标准比较结果</strong>
+          <span class="muted">${escapeHtml(comp.note || "")}</span>
+        </div>
+        ${kpis}
+        ${renderUnitChipList("回归单元 regressed_ids", regIds, b, "bad")}
+        ${renderUnitChipList("修复单元 repaired_ids", repIds, b, "ok")}
+        ${diffTable}
+        <details class="json-details"><summary>查看原始 JSON</summary><pre>${escapeHtml(JSON.stringify({
+          standard_counts: sc,
+          label_diff_counts: ld,
+          comparison_note: comp.note
+        }, null, 2))}</pre></details>
+      </div>`;
+  });
+}
+
+async function doActivate(triggerBtn) {
+  const btns = [triggerBtn, document.getElementById("btn-activate")];
+  await withLockAndLoading("do_activate", btns, "激活并推理中…", async () => {
+    const res = await api("/api/activate", { method:"POST", body:"{}" });
+    const ptr = res.pointer || {};
+    const inf = res.infer || {};
+    const box = document.getElementById("compare-result");
+    if (res.ok) {
+      box.innerHTML = `<div class="okbox">
+        <div><strong>候选已激活并完成推理绑定验证</strong></div>
+        <div class="kpi-grid">
+          <div class="kpi-card ok"><div class="kpi-label">活动版本</div><div class="kpi-val">${escapeHtml(ptr.active || "candidate")}</div></div>
+          <div class="kpi-card acc"><div class="kpi-label">激活 SHA</div><div class="kpi-val mono" style="font-size:1rem;">${escapeHtml(shortSha(ptr.active_sha256))}</div></div>
+          <div class="kpi-card ok"><div class="kpi-label">激活后推理状态</div><div class="kpi-val">${escapeHtml((inf.execution_statuses || []).join(",") || "completed")}</div></div>
+          <div class="kpi-card acc"><div class="kpi-label">推理绑定 run_id</div><div class="kpi-val mono" style="font-size:1rem;">${escapeHtml(inf.run_id || "—")}</div></div>
+        </div>
+        <details class="json-details"><summary>查看原始激活 JSON</summary><pre>${escapeHtml(JSON.stringify(res,null,2).slice(0,4000))}</pre></details>
+      </div>`;
+      toast("候选已激活：" + shortSha(ptr.active_sha256));
+    } else {
+      box.innerHTML = `<div class="errbox"><strong>候选激活失败</strong><pre>${escapeHtml(JSON.stringify(res, null, 2))}</pre></div>`;
+    }
+    await refreshRunsSelects();
+    renderCompareGuard();
+  });
+}
+
+async function doRollback(triggerBtn) {
+  const btns = [triggerBtn, document.getElementById("btn-rollback")];
+  await withLockAndLoading("do_rollback", btns, "回滚中…", async () => {
+    const res = await api("/api/rollback", { method:"POST", body:"{}" });
+    const ptr = res.pointer || {};
+    const box = document.getElementById("compare-result");
+    if (res.ok) {
+      box.innerHTML = `<div class="okbox">
+        <div><strong>已回滚到基线版本</strong></div>
+        <div class="kpi-grid">
+          <div class="kpi-card ok"><div class="kpi-label">活动版本</div><div class="kpi-val">${escapeHtml(ptr.active || "baseline")}</div></div>
+          <div class="kpi-card acc"><div class="kpi-label">当前 active_sha</div><div class="kpi-val mono" style="font-size:1rem;">${escapeHtml(shortSha(ptr.active_sha256))}</div></div>
+        </div>
+        <details class="json-details"><summary>查看原始回滚 JSON</summary><pre>${escapeHtml(JSON.stringify(res,null,2))}</pre></details>
+      </div>`;
+      toast("已回滚到基线");
+    } else {
+      box.innerHTML = `<div class="errbox">${escapeHtml(JSON.stringify(res))}</div>`;
+    }
+    await refreshRunsSelects();
+    renderCompareGuard();
+  });
+}
+
+async function doExport(triggerBtn) {
+  await withLockAndLoading("do_export", triggerBtn, "导出中…", async () => {
+    const runId = document.getElementById("cmp-a").value || document.getElementById("run-select").value;
+    const res = await api("/api/export", { method:"POST", body: JSON.stringify({ run_id: runId }) });
+    const m = res.metrics || {};
+    document.getElementById("export-result").innerHTML = `<div class="okbox">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <strong>导出成功 · run_id=<span class="mono">${escapeHtml(runId||"")}</span></strong>
+        <div><a href="/api/export/${escapeHtml(runId||"")}/download.json" style="color:#93c5fd;font-weight:600;">下载 JSON</a> ·
+        <a href="/api/export/${escapeHtml(runId||"")}/download.csv" style="color:#93c5fd;font-weight:600;">下载 CSV</a></div>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi-card acc"><div class="kpi-label">导出行数</div><div class="kpi-val">${res.row_count ?? 0}</div></div>
+        <div class="kpi-card ok"><div class="kpi-label">Accuracy (A)</div><div class="kpi-val">${fmtMetric(m.A)}</div></div>
+        <div class="kpi-card ok"><div class="kpi-label">Decisive Coverage (U)</div><div class="kpi-val">${fmtMetric(m.U)}</div></div>
+        <div class="kpi-card ok"><div class="kpi-label">Quality (Q)</div><div class="kpi-val">${fmtMetric(m.Q)}</div></div>
+      </div>
+      <details class="json-details"><summary>查看原始导出摘要 JSON</summary><pre>${escapeHtml(JSON.stringify(res, null, 2).slice(0, 3000))}</pre></details>
+    </div>`;
+  });
+}
+
+// ---- 插件配置与评估报告卡片 ----
+async function refreshPlugins() {
+  const res = await api("/api/plugins");
+  lastPluginConfigs = res.plugins || [];
+  const box = document.getElementById("plugin-list");
+  box.innerHTML = `<div class="plugin-grid">` + (res.plugins||[]).map(p => `
+    <div class="plugin-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <div><strong>${escapeHtml(p.plugin_id)}</strong> <span class="muted">v${escapeHtml(p.version||"?")}</span></div>
+        <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
+          <input type="checkbox" ${p.enabled? "checked":""} data-pid="${escapeHtml(p.plugin_id)}"/> 启用
+        </label>
+      </div>
+      <div class="muted" style="margin-top:6px;">调用次数：<strong>${p.call_count}</strong></div>
+    </div>`).join("") + `</div>`;
+  box.querySelectorAll("input[type=checkbox]").forEach(inp => {
+    inp.onchange = async () => {
+      await api("/api/plugins/set", { method:"POST", body: JSON.stringify({ plugin_id: inp.dataset.pid, enabled: inp.checked }) });
+      await refreshPlugins();
+      refreshExceptions();
+    };
+  });
+}
+
+async function resetPluginCounts(triggerBtn) {
+  await withLockAndLoading("reset_counts", triggerBtn, "重置中…", async () => {
+    await api("/api/plugins/reset_counts", { method:"POST", body:"{}" });
+    await refreshPlugins();
+  });
+}
+
+async function runEval(triggerBtn) {
+  await withLockAndLoading("run_eval", triggerBtn, "评估运行中…", async () => {
+    const res = await api("/api/evaluate", { method:"POST", body:"{}" });
+    const results = res.results || [];
+    const failed = results.filter(r => r.status && r.status !== "ok" && r.status !== "skipped_disabled");
+    let html = "";
+    if (failed.length) {
+      html += failed.map(f => `<div class="errbox"><strong>评估插件失败</strong>
+        <div>失败插件：${escapeHtml(f.plugin_id||"")}</div>
+        <div>状态：${escapeHtml(f.status||"")}</div>
+        <div>说明：${escapeHtml(f.message||"")} 原始审核结果未受损=${String(f.audit_untouched)}</div>
+        <div>可继续：${escapeHtml(f.next_action||"禁用该插件或重跑其他插件")}</div></div>`).join("");
+    }
+    if (results.length) {
+      html += `<div class="plugin-grid">` + results.map(r => {
+        const rep = r.report || {};
+        const m = rep.metrics || {};
+        const iso = (rep.isolation || {}).original_files_unchanged;
+        let metricSummary = "";
+        if (r.plugin_id === "conclusion" && r.status === "ok") {
+          metricSummary = `A=${fmtMetric(m.A ?? m.accuracy)} · U=${fmtMetric(m.U ?? m.correct_decisive_coverage)} · Q=${fmtMetric(m.Q ?? m.quality)}`;
+        } else if (r.plugin_id === "evidence" && r.status === "ok") {
+          metricSummary = `合法引用=${m.ref_legal_count ?? "—"}/${m.evidence_total ?? "—"} · 支持=${m.content_supported ?? "—"} · 不支持=${m.content_not_supported ?? "—"} · 文本支持率=${fmtMetric(m.text_support_rate)}`;
+        } else {
+          metricSummary = r.message || "";
+        }
+        return `<div class="plugin-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+            <strong>${escapeHtml(r.plugin_id||"")}</strong>
+            <span class="tag ${escapeHtml(r.status||"")}">${escapeHtml(r.status||"")}</span>
+          </div>
+          <div style="margin-top:6px;font-size:13px;">${escapeHtml(metricSummary)}</div>
+          <div class="muted" style="margin-top:6px;">
+            calls=${r.call_count_after ?? "—"}
+            ${iso !== undefined ? ` · 只读隔离=${iso ? "未篡改 ✓" : "异常"}` : ""}
+          </div>
+        </div>`;
+      }).join("") + `</div>`;
+    } else if (res.ok === false) {
+      html += `<div class="errbox">${escapeHtml(res.error || "评估失败")}</div>`;
+    }
+    html += `<details class="json-details"><summary>查看原始评估 JSON</summary><pre>${escapeHtml(JSON.stringify(results.length ? results : res, null, 2).slice(0,8000))}</pre></details>`;
+    document.getElementById("eval-result").innerHTML = html;
+    await refreshPlugins();
+    refreshExceptions();
+  });
+}
+
+// 事件绑定与启动初始化
+document.getElementById("rule-search").addEventListener("input", renderRulesTable);
+document.getElementById("rule-family-filter").addEventListener("change", renderRulesTable);
+document.getElementById("rule-version-filter").addEventListener("change", renderRulesTable);
+document.getElementById("batch-select").addEventListener("change", () => refreshJobs(false));
+document.querySelectorAll("#build-status-pills button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    activeStatusFilter = btn.dataset.status || "";
+    syncBuildStatusPills();
+    renderJobsTable();
+  });
+});
+document.getElementById("run-select").addEventListener("change", async () => {
+  await refreshPredictions();
+  const first = document.querySelector("#unit-list .list-item");
+  if (first) first.click();
+});
+for (const id of ["cmp-a", "cmp-b"]) {
+  document.getElementById(id).addEventListener("change", onCompareSelectionChange);
+}
+
+refreshRules();
+refreshJobs(false);
+refreshRunsSelects();
+refreshPlugins();
+refreshExceptions();
+</script>
+</body>
+</html>

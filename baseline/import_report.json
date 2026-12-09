@@ -1,0 +1,387 @@
+{
+  "rules_jsonl": "/Users/wenshanjin/Documents/求职/03-项目/竞赛项目-SHEIN_AI创新挑战赛/O2_AI商品审核官_资料包/04_最小对接样例/rules.jsonl",
+  "valid_lines": 62,
+  "unique_rules": 62,
+  "unique_advanced": 60,
+  "unique_b001": 2,
+  "duplicates": [],
+  "bad_rows": [],
+  "engine_sha256": "08a76269129ae168823045ff563bb930209f656ec5151ddcd64ed1c1bc26ed51",
+  "artifact_version": "rapidocr-shared-engine-v1",
+  "entries": 62,
+  "build_seconds": 0.034,
+  "built": [
+    {
+      "rule_id": "B001",
+      "rule_version": "3.0",
+      "operator": "b001",
+      "line_no": 1
+    },
+    {
+      "rule_id": "B001",
+      "rule_version": "3.1",
+      "operator": "b001",
+      "line_no": 2
+    },
+    {
+      "rule_id": "R001",
+      "rule_version": "3.0",
+      "operator": "outer_boundary",
+      "line_no": 3
+    },
+    {
+      "rule_id": "R002",
+      "rule_version": "3.0",
+      "operator": "faces",
+      "line_no": 4
+    },
+    {
+      "rule_id": "R003",
+      "rule_version": "3.0",
+      "operator": "numbered_pages",
+      "line_no": 5
+    },
+    {
+      "rule_id": "R004",
+      "rule_version": "3.0",
+      "operator": "tag_link",
+      "line_no": 6
+    },
+    {
+      "rule_id": "R005",
+      "rule_version": "3.0",
+      "operator": "occlusion_supplement",
+      "line_no": 7
+    },
+    {
+      "rule_id": "R006",
+      "rule_version": "3.0",
+      "operator": "actual_photo",
+      "line_no": 8
+    },
+    {
+      "rule_id": "R007",
+      "rule_version": "3.0",
+      "operator": "declared_model",
+      "line_no": 9
+    },
+    {
+      "rule_id": "R008",
+      "rule_version": "3.0",
+      "operator": "bundle_set",
+      "line_no": 10
+    },
+    {
+      "rule_id": "R009",
+      "rule_version": "3.0",
+      "operator": "unique_serial",
+      "line_no": 11
+    },
+    {
+      "rule_id": "R010",
+      "rule_version": "3.0",
+      "operator": "primary_model",
+      "line_no": 12
+    },
+    {
+      "rule_id": "R011",
+      "rule_version": "3.0",
+      "operator": "replacement",
+      "line_no": 13
+    },
+    {
+      "rule_id": "R012",
+      "rule_version": "3.0",
+      "operator": "strict_model",
+      "line_no": 14
+    },
+    {
+      "rule_id": "R013",
+      "rule_version": "3.0",
+      "operator": "material_id",
+      "line_no": 15
+    },
+    {
+      "rule_id": "R014",
+      "rule_version": "3.0",
+      "operator": "batch_format",
+      "line_no": 16
+    },
+    {
+      "rule_id": "R015",
+      "rule_version": "3.0",
+      "operator": "positive_pieces",
+      "line_no": 17
+    },
+    {
+      "rule_id": "R016",
+      "rule_version": "3.0",
+      "operator": "https_host",
+      "line_no": 18
+    },
+    {
+      "rule_id": "R017",
+      "rule_version": "3.0",
+      "operator": "dates_order",
+      "line_no": 19
+    },
+    {
+      "rule_id": "R018",
+      "rule_version": "3.0",
+      "operator": "bilingual_names",
+      "line_no": 20
+    },
+    {
+      "rule_id": "R019",
+      "rule_version": "3.0",
+      "operator": "model_front",
+      "line_no": 21
+    },
+    {
+      "rule_id": "R020",
+      "rule_version": "3.0",
+      "operator": "serial_body",
+      "line_no": 22
+    },
+    {
+      "rule_id": "R021",
+      "rule_version": "3.0",
+      "operator": "same_label",
+      "line_no": 23
+    },
+    {
+      "rule_id": "R022",
+      "rule_version": "3.0",
+      "operator": "tag_size",
+      "line_no": 24
+    },
+    {
+      "rule_id": "R023",
+      "rule_version": "3.0",
+      "operator": "opening_cut",
+      "line_no": 25
+    },
+    {
+      "rule_id": "R024",
+      "rule_version": "3.0",
+      "operator": "upper_half",
+      "line_no": 26
+    },
+    {
+      "rule_id": "R025",
+      "rule_version": "3.0",
+      "operator": "hollow_circle",
+      "line_no": 27
+    },
+    {
+      "rule_id": "R026",
+      "rule_version": "3.0",
+      "operator": "triangle_dot",
+      "line_no": 28
+    },
+    {
+      "rule_id": "R027",
+      "rule_version": "3.0",
+      "operator": "mark_order",
+      "line_no": 29
+    },
+    {
+      "rule_id": "R028",
+      "rule_version": "3.0",
+      "operator": "color_dot",
+      "line_no": 30
+    },
+    {
+      "rule_id": "R029",
+      "rule_version": "3.0",
+      "operator": "star_count",
+      "line_no": 31
+    },
+    {
+      "rule_id": "R030",
+      "rule_version": "3.0",
+      "operator": "relative_height",
+      "line_no": 32
+    },
+    {
+      "rule_id": "R031",
+      "rule_version": "3.0",
+      "operator": "fixed_warning",
+      "line_no": 33
+    },
+    {
+      "rule_id": "R032",
+      "rule_version": "3.0",
+      "operator": "contradictory_copy",
+      "line_no": 34
+    },
+    {
+      "rule_id": "R033",
+      "rule_version": "3.0",
+      "operator": "assembly_order",
+      "line_no": 35
+    },
+    {
+      "rule_id": "R034",
+      "rule_version": "3.0",
+      "operator": "storage_disassembly",
+      "line_no": 36
+    },
+    {
+      "rule_id": "R035",
+      "rule_version": "3.0",
+      "operator": "language_key_sentence",
+      "line_no": 37
+    },
+    {
+      "rule_id": "R036",
+      "rule_version": "3.0",
+      "operator": "negation",
+      "line_no": 38
+    },
+    {
+      "rule_id": "R037",
+      "rule_version": "3.0",
+      "operator": "capacity",
+      "line_no": 39
+    },
+    {
+      "rule_id": "R038",
+      "rule_version": "3.0",
+      "operator": "weight_order",
+      "line_no": 40
+    },
+    {
+      "rule_id": "R039",
+      "rule_version": "3.0",
+      "operator": "height_range",
+      "line_no": 41
+    },
+    {
+      "rule_id": "R040",
+      "rule_version": "3.0",
+      "operator": "fill_percent",
+      "line_no": 42
+    },
+    {
+      "rule_id": "R041",
+      "rule_version": "3.0",
+      "operator": "two_face_weight",
+      "line_no": 43
+    },
+    {
+      "rule_id": "R042",
+      "rule_version": "3.0",
+      "operator": "production_plus_days",
+      "line_no": 44
+    },
+    {
+      "rule_id": "R043",
+      "rule_version": "3.0",
+      "operator": "certificate_id",
+      "line_no": 45
+    },
+    {
+      "rule_id": "R044",
+      "rule_version": "3.0",
+      "operator": "certificate_dates",
+      "line_no": 46
+    },
+    {
+      "rule_id": "R045",
+      "rule_version": "3.0",
+      "operator": "certificate_models",
+      "line_no": 47
+    },
+    {
+      "rule_id": "R046",
+      "rule_version": "3.0",
+      "operator": "void_mark",
+      "line_no": 48
+    },
+    {
+      "rule_id": "R047",
+      "rule_version": "3.0",
+      "operator": "document_version",
+      "line_no": 49
+    },
+    {
+      "rule_id": "R048",
+      "rule_version": "3.0",
+      "operator": "withdrawal",
+      "line_no": 50
+    },
+    {
+      "rule_id": "R049",
+      "rule_version": "3.0",
+      "operator": "three_sources",
+      "line_no": 51
+    },
+    {
+      "rule_id": "R050",
+      "rule_version": "3.0",
+      "operator": "component_pairs",
+      "line_no": 52
+    },
+    {
+      "rule_id": "R051",
+      "rule_version": "3.0",
+      "operator": "batch_range",
+      "line_no": 53
+    },
+    {
+      "rule_id": "R052",
+      "rule_version": "3.0",
+      "operator": "model_spec",
+      "line_no": 54
+    },
+    {
+      "rule_id": "R053",
+      "rule_version": "3.0",
+      "operator": "cross_anchor",
+      "line_no": 55
+    },
+    {
+      "rule_id": "R054",
+      "rule_version": "3.0",
+      "operator": "same_id_conflict",
+      "line_no": 56
+    },
+    {
+      "rule_id": "R055",
+      "rule_version": "3.0",
+      "operator": "charger_scope",
+      "line_no": 57
+    },
+    {
+      "rule_id": "R056",
+      "rule_version": "3.0",
+      "operator": "quantity_scope",
+      "line_no": 58
+    },
+    {
+      "rule_id": "R057",
+      "rule_version": "3.0",
+      "operator": "either_carrier",
+      "line_no": 59
+    },
+    {
+      "rule_id": "R058",
+      "rule_version": "3.0",
+      "operator": "production_prefix",
+      "line_no": 60
+    },
+    {
+      "rule_id": "R059",
+      "rule_version": "3.0",
+      "operator": "blue_conflict",
+      "line_no": 61
+    },
+    {
+      "rule_id": "R060",
+      "rule_version": "3.0",
+      "operator": "small_unknown",
+      "line_no": 62
+    }
+  ]
+}

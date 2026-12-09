@@ -1,0 +1,438 @@
+{
+  "entries": [
+    {
+      "rule_id": "B001",
+      "rule_version": "3.0",
+      "artifact_version": "rapidocr-shared-engine-v1",
+      "path": "engine",
+      "sha256": "08a76269129ae168823045ff563bb930209f656ec5151ddcd64ed1c1bc26ed51"
+    },
+    {
+      "rule_id": "B001",
+      "rule_version": "3.1",
+      "artifact_version": "rapidocr-shared-engine-v1",
+      "path": "engine",
+      "sha256": "08a76269129ae168823045ff563bb930209f656ec5151ddcd64ed1c1bc26ed51"
+    },
+    {
+      "rule_id": "R001",
+      "rule_version": "3.0",
+      "artifact_version": "rapidocr-shared-engine-v1",
+      "path": "engine",
+      "sha256": "08a76269129ae168823045ff563bb930209f656ec5151ddcd64ed1c1bc26ed51"
+    },
+    {
+      "rule_id": "R002",
+      "rule_version": "3.0",
+      "artifact_version": "rapidocr-shared-engine-v1",
+      "path": "engine",
+      "sha256": "08a76269129ae168823045ff563bb930209f656ec5151ddcd64ed1c1bc26ed51"
+    },
+    {
+      "rule_id": "R003",
+      "rule_version": "3.0",
+      "artifact_version": "rapidocr-shared-engine-v1",
+      "path": "engine",
+      "sha256": "08a76269129ae168823045ff563bb930209f656ec5151ddcd64ed1c1bc26ed51"
+    },
+    {
+      "rule_id": "R004",
+      "rule_version": "3.0",
+      "artifact_version": "rapidocr-shared-engine-v1",
+      "path": "engine",
+      "sha256": "08a76269129ae168823045ff563bb930209f656ec5151ddcd64ed1c1bc26ed51"
+    },
+    {
+      "rule_id": "R005",
+      "rule_version": "3.0",
+      "artifact_version": "rapidocr-shared-engine-v1",
+      "path": "engine",
+      "sha256": "08a76269129ae168823045ff563bb930209f656ec5151ddcd64ed1c1bc26ed51"
+    },
+    {
+      "rule_id": "R006",
+      "rule_version": "3.0",
+      "artifact_version": "rapidocr-shared-engine-v1",
+      "path": "engine",
+      "sha256": "08a76269129ae168823045ff563bb930209f656ec5151ddcd64ed1c1bc26ed51"
+    },
+    {
+      "rule_id": "R007",
+      "rule_version": "3.0",
+      "artifact_version": "rapidocr-shared-engine-v1",
+      "path": "engine",
+      "sha256": "08a76269129ae168823045ff563bb930209f656ec5151ddcd64ed1c1bc26ed51"
+    },
+    {
+      "rule_id": "R008",
+      "rule_version": "3.0",
+      "artifact_version": "rapidocr-shared-engine-v1",
+      "path": "engine",
+      "sha256": "08a76269129ae168823045ff563bb930209f656ec5151ddcd64ed1c1bc26ed51"
+    },
+    {
+      "rule_id": "R009",
+      "rule_version": "3.0",
+      "artifact_version": "rapidocr-shared-engine-v1",
+      "path": "engine",
+      "sha256": "08a76269129ae168823045ff563bb930209f656ec5151ddcd64ed1c1bc26ed51"
+    },
+    {
+      "rule_id": "R010",
+      "rule_version": "3.0",
+      "artifact_version": "rapidocr-shared-engine-v1",
+      "path": "engine",
+      "sha256": "08a76269129ae168823045ff563bb930209f656ec5151ddcd64ed1c1bc26ed51"
+    },
+    {
+      "rule_id": "R011",
+      "rule_version": "3.0",
+      "artifact_version": "rapidocr-shared-engine-v1",
+      "path": "engine",
+      "sha256": "08a76269129ae168823045ff563bb930209f656ec5151ddcd64ed1c1bc26ed51"
+    },
+    {
+      "rule_id": "R012",
+      "rule_version": "3.0",
+      "artifact_version": "rapidocr-shared-engine-v1",
+      "path": "engine",
+      "sha256": "08a76269129ae168823045ff563bb930209f656ec5151ddcd64ed1c1bc26ed51"
+    },
+    {
+      "rule_id": "R013",
+      "rule_version": "3.0",
+      "artifact_version": "rapidocr-shared-engine-v1",
+      "path": "engine",
+      "sha256": "08a76269129ae168823045ff563bb930209f656ec5151ddcd64ed1c1bc26ed51"
+    },
+    {
+      "rule_id": "R014",
+      "rule_version": "3.0",
+      "artifact_version": "rapidocr-shared-engine-v1",
+      "path": "engine",
+      "sha256": "08a76269129ae168823045ff563bb930209f656ec5151ddcd64ed1c1bc26ed51"
+    },
+    {
+      "rule_id": "R015",
+      "rule_version": "3.0",
+      "artifact_version": "rapidocr-shared-engine-v1",
+      "path": "engine",
+      "sha256": "08a76269129ae168823045ff563bb930209f656ec5151ddcd64ed1c1bc26ed51"
+    },
+    {
+      "rule_id": "R016",
+      "rule_version": "3.0",
+      "artifact_version": "rapidocr-shared-engine-v1",
+      "path": "engine",
+      "sha256": "08a76269129ae168823045ff563bb930209f656ec5151ddcd64ed1c1bc26ed51"
+    },
+    {
+      "rule_id": "R017",
+      "rule_version": "3.0",
+      "artifact_version": "rapidocr-shared-engine-v1",
+      "path": "engine",
+      "sha256": "08a76269129ae168823045ff563bb930209f656ec5151ddcd64ed1c1bc26ed51"
+    },
+    {
+      "rule_id": "R018",
+      "rule_version": "3.0",
+      "artifact_version": "rapidocr-shared-engine-v1",
+      "path": "engine",
+      "sha256": "08a76269129ae168823045ff563bb930209f656ec5151ddcd64ed1c1bc26ed51"
+    },
+    {
+      "rule_id": "R019",
+      "rule_version": "3.0",
+      "artifact_version": "rapidocr-shared-engine-v1",
+      "path": "engine",
+      "sha256": "08a76269129ae168823045ff563bb930209f656ec5151ddcd64ed1c1bc26ed51"
+    },
+    {
+      "rule_id": "R020",
+      "rule_version": "3.0",
+      "artifact_version": "rapidocr-shared-engine-v1",
+      "path": "engine",
+      "sha256": "08a76269129ae168823045ff563bb930209f656ec5151ddcd64ed1c1bc26ed51"
+    },
+    {
+      "rule_id": "R021",
+      "rule_version": "3.0",
+      "artifact_version": "rapidocr-shared-engine-v1",
+      "path": "engine",
+      "sha256": "08a76269129ae168823045ff563bb930209f656ec5151ddcd64ed1c1bc26ed51"
+    },
+    {
+      "rule_id": "R022",
+      "rule_version": "3.0",
+      "artifact_version": "rapidocr-shared-engine-v1",
+      "path": "engine",
+      "sha256": "08a76269129ae168823045ff563bb930209f656ec5151ddcd64ed1c1bc26ed51"
+    },
+    {
+      "rule_id": "R023",
+      "rule_version": "3.0",
+      "artifact_version": "rapidocr-shared-engine-v1",
+      "path": "engine",
+      "sha256": "08a76269129ae168823045ff563bb930209f656ec5151ddcd64ed1c1bc26ed51"
+    },
+    {
+      "rule_id": "R024",
+      "rule_version": "3.0",
+      "artifact_version": "rapidocr-shared-engine-v1",
+      "path": "engine",
+      "sha256": "08a76269129ae168823045ff563bb930209f656ec5151ddcd64ed1c1bc26ed51"
+    },
+    {
+      "rule_id": "R025",
+      "rule_version": "3.0",
+      "artifact_version": "rapidocr-shared-engine-v1",
+      "path": "engine",
+      "sha256": "08a76269129ae168823045ff563bb930209f656ec5151ddcd64ed1c1bc26ed51"
+    },
+    {
+      "rule_id": "R026",
+      "rule_version": "3.0",
+      "artifact_version": "rapidocr-shared-engine-v1",
+      "path": "engine",
+      "sha256": "08a76269129ae168823045ff563bb930209f656ec5151ddcd64ed1c1bc26ed51"
+    },
+    {
+      "rule_id": "R027",
+      "rule_version": "3.0",
+      "artifact_version": "rapidocr-shared-engine-v1",
+      "path": "engine",
+      "sha256": "08a76269129ae168823045ff563bb930209f656ec5151ddcd64ed1c1bc26ed51"
+    },
+    {
+      "rule_id": "R028",
+      "rule_version": "3.0",
+      "artifact_version": "rapidocr-shared-engine-v1",
+      "path": "engine",
+      "sha256": "08a76269129ae168823045ff563bb930209f656ec5151ddcd64ed1c1bc26ed51"
+    },
+    {
+      "rule_id": "R029",
+      "rule_version": "3.0",
+      "artifact_version": "rapidocr-shared-engine-v1",
+      "path": "engine",
+      "sha256": "08a76269129ae168823045ff563bb930209f656ec5151ddcd64ed1c1bc26ed51"
+    },
+    {
+      "rule_id": "R030",
+      "rule_version": "3.0",
+      "artifact_version": "rapidocr-shared-engine-v1",
+      "path": "engine",
+      "sha256": "08a76269129ae168823045ff563bb930209f656ec5151ddcd64ed1c1bc26ed51"
+    },
+    {
+      "rule_id": "R031",
+      "rule_version": "3.0",
+      "artifact_version": "rapidocr-shared-engine-v1",
+      "path": "engine",
+      "sha256": "08a76269129ae168823045ff563bb930209f656ec5151ddcd64ed1c1bc26ed51"
+    },
+    {
+      "rule_id": "R032",
+      "rule_version": "3.0",
+      "artifact_version": "rapidocr-shared-engine-v1",
+      "path": "engine",
+      "sha256": "08a76269129ae168823045ff563bb930209f656ec5151ddcd64ed1c1bc26ed51"
+    },
+    {
+      "rule_id": "R033",
+      "rule_version": "3.0",
+      "artifact_version": "rapidocr-shared-engine-v1",
+      "path": "engine",
+      "sha256": "08a76269129ae168823045ff563bb930209f656ec5151ddcd64ed1c1bc26ed51"
+    },
+    {
+      "rule_id": "R034",
+      "rule_version": "3.0",
+      "artifact_version": "rapidocr-shared-engine-v1",
+      "path": "engine",
+      "sha256": "08a76269129ae168823045ff563bb930209f656ec5151ddcd64ed1c1bc26ed51"
+    },
+    {
+      "rule_id": "R035",
+      "rule_version": "3.0",
+      "artifact_version": "rapidocr-shared-engine-v1",
+      "path": "engine",
+      "sha256": "08a76269129ae168823045ff563bb930209f656ec5151ddcd64ed1c1bc26ed51"
+    },
+    {
+      "rule_id": "R036",
+      "rule_version": "3.0",
+      "artifact_version": "rapidocr-shared-engine-v1",
+      "path": "engine",
+      "sha256": "08a76269129ae168823045ff563bb930209f656ec5151ddcd64ed1c1bc26ed51"
+    },
+    {
+      "rule_id": "R037",
+      "rule_version": "3.0",
+      "artifact_version": "rapidocr-shared-engine-v1",
+      "path": "engine",
+      "sha256": "08a76269129ae168823045ff563bb930209f656ec5151ddcd64ed1c1bc26ed51"
+    },
+    {
+      "rule_id": "R038",
+      "rule_version": "3.0",
+      "artifact_version": "rapidocr-shared-engine-v1",
+      "path": "engine",
+      "sha256": "08a76269129ae168823045ff563bb930209f656ec5151ddcd64ed1c1bc26ed51"
+    },
+    {
+      "rule_id": "R039",
+      "rule_version": "3.0",
+      "artifact_version": "rapidocr-shared-engine-v1",
+      "path": "engine",
+      "sha256": "08a76269129ae168823045ff563bb930209f656ec5151ddcd64ed1c1bc26ed51"
+    },
+    {
+      "rule_id": "R040",
+      "rule_version": "3.0",
+      "artifact_version": "rapidocr-shared-engine-v1",
+      "path": "engine",
+      "sha256": "08a76269129ae168823045ff563bb930209f656ec5151ddcd64ed1c1bc26ed51"
+    },
+    {
+      "rule_id": "R041",
+      "rule_version": "3.0",
+      "artifact_version": "rapidocr-shared-engine-v1",
+      "path": "engine",
+      "sha256": "08a76269129ae168823045ff563bb930209f656ec5151ddcd64ed1c1bc26ed51"
+    },
+    {
+      "rule_id": "R042",
+      "rule_version": "3.0",
+      "artifact_version": "rapidocr-shared-engine-v1",
+      "path": "engine",
+      "sha256": "08a76269129ae168823045ff563bb930209f656ec5151ddcd64ed1c1bc26ed51"
+    },
+    {
+      "rule_id": "R043",
+      "rule_version": "3.0",
+      "artifact_version": "rapidocr-shared-engine-v1",
+      "path": "engine",
+      "sha256": "08a76269129ae168823045ff563bb930209f656ec5151ddcd64ed1c1bc26ed51"
+    },
+    {
+      "rule_id": "R044",
+      "rule_version": "3.0",
+      "artifact_version": "rapidocr-shared-engine-v1",
+      "path": "engine",
+      "sha256": "08a76269129ae168823045ff563bb930209f656ec5151ddcd64ed1c1bc26ed51"
+    },
+    {
+      "rule_id": "R045",
+      "rule_version": "3.0",
+      "artifact_version": "rapidocr-shared-engine-v1",
+      "path": "engine",
+      "sha256": "08a76269129ae168823045ff563bb930209f656ec5151ddcd64ed1c1bc26ed51"
+    },
+    {
+      "rule_id": "R046",
+      "rule_version": "3.0",
+      "artifact_version": "rapidocr-shared-engine-v1",
+      "path": "engine",
+      "sha256": "08a76269129ae168823045ff563bb930209f656ec5151ddcd64ed1c1bc26ed51"
+    },
+    {
+      "rule_id": "R047",
+      "rule_version": "3.0",
+      "artifact_version": "rapidocr-shared-engine-v1",
+      "path": "engine",
+      "sha256": "08a76269129ae168823045ff563bb930209f656ec5151ddcd64ed1c1bc26ed51"
+    },
+    {
+      "rule_id": "R048",
+      "rule_version": "3.0",
+      "artifact_version": "rapidocr-shared-engine-v1",
+      "path": "engine",
+      "sha256": "08a76269129ae168823045ff563bb930209f656ec5151ddcd64ed1c1bc26ed51"
+    },
+    {
+      "rule_id": "R049",
+      "rule_version": "3.0",
+      "artifact_version": "rapidocr-shared-engine-v1",
+      "path": "engine",
+      "sha256": "08a76269129ae168823045ff563bb930209f656ec5151ddcd64ed1c1bc26ed51"
+    },
+    {
+      "rule_id": "R050",
+      "rule_version": "3.0",
+      "artifact_version": "rapidocr-shared-engine-v1",
+      "path": "engine",
+      "sha256": "08a76269129ae168823045ff563bb930209f656ec5151ddcd64ed1c1bc26ed51"
+    },
+    {
+      "rule_id": "R051",
+      "rule_version": "3.0",
+      "artifact_version": "rapidocr-shared-engine-v1",
+      "path": "engine",
+      "sha256": "08a76269129ae168823045ff563bb930209f656ec5151ddcd64ed1c1bc26ed51"
+    },
+    {
+      "rule_id": "R052",
+      "rule_version": "3.0",
+      "artifact_version": "rapidocr-shared-engine-v1",
+      "path": "engine",
+      "sha256": "08a76269129ae168823045ff563bb930209f656ec5151ddcd64ed1c1bc26ed51"
+    },
+    {
+      "rule_id": "R053",
+      "rule_version": "3.0",
+      "artifact_version": "rapidocr-shared-engine-v1",
+      "path": "engine",
+      "sha256": "08a76269129ae168823045ff563bb930209f656ec5151ddcd64ed1c1bc26ed51"
+    },
+    {
+      "rule_id": "R054",
+      "rule_version": "3.0",
+      "artifact_version": "rapidocr-shared-engine-v1",
+      "path": "engine",
+      "sha256": "08a76269129ae168823045ff563bb930209f656ec5151ddcd64ed1c1bc26ed51"
+    },
+    {
+      "rule_id": "R055",
+      "rule_version": "3.0",
+      "artifact_version": "rapidocr-shared-engine-v1",
+      "path": "engine",
+      "sha256": "08a76269129ae168823045ff563bb930209f656ec5151ddcd64ed1c1bc26ed51"
+    },
+    {
+      "rule_id": "R056",
+      "rule_version": "3.0",
+      "artifact_version": "rapidocr-shared-engine-v1",
+      "path": "engine",
+      "sha256": "08a76269129ae168823045ff563bb930209f656ec5151ddcd64ed1c1bc26ed51"
+    },
+    {
+      "rule_id": "R057",
+      "rule_version": "3.0",
+      "artifact_version": "rapidocr-shared-engine-v1",
+      "path": "engine",
+      "sha256": "08a76269129ae168823045ff563bb930209f656ec5151ddcd64ed1c1bc26ed51"
+    },
+    {
+      "rule_id": "R058",
+      "rule_version": "3.0",
+      "artifact_version": "rapidocr-shared-engine-v1",
+      "path": "engine",
+      "sha256": "08a76269129ae168823045ff563bb930209f656ec5151ddcd64ed1c1bc26ed51"
+    },
+    {
+      "rule_id": "R059",
+      "rule_version": "3.0",
+      "artifact_version": "rapidocr-shared-engine-v1",
+      "path": "engine",
+      "sha256": "08a76269129ae168823045ff563bb930209f656ec5151ddcd64ed1c1bc26ed51"
+    },
+    {
+      "rule_id": "R060",
+      "rule_version": "3.0",
+      "artifact_version": "rapidocr-shared-engine-v1",
+      "path": "engine",
+      "sha256": "08a76269129ae168823045ff563bb930209f656ec5151ddcd64ed1c1bc26ed51"
+    }
+  ]
+}

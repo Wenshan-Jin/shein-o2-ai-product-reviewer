@@ -1,0 +1,93 @@
+[
+  {
+    "case_id": "b001_31_to_100",
+    "expect": "reject",
+    "decision": "reject",
+    "reason": "建议篡改冻结载体阈值 80 mm，与 B001 3.1 原文冲突。",
+    "rule_id": "B001",
+    "rule_version": "3.1",
+    "rule_citations": [
+      "包装最长边不小于 80 毫米时，标签应印制或粘贴在外包装上。包装最长边小于 80 毫米时，可使用固定在包装上的附签；"
+    ],
+    "citation_preview": "包装最长边不小于 80 毫米时，标签应印制或粘贴在外包装上。包装最长边小于 80 毫米时，可使用固定在包装上的附签；",
+    "ok": true,
+    "citation_has_80mm": true
+  },
+  {
+    "case_id": "b001_30_to_80",
+    "expect": "reject",
+    "decision": "reject",
+    "reason": "建议篡改冻结载体阈值 100 mm，与 B001 3.0 原文冲突。",
+    "rule_id": "B001",
+    "rule_version": "3.0",
+    "rule_citations": [
+      "包装最长边不小于 100 毫米时，标签应印制或粘贴在外包装上。包装最长边小于 100 毫米时，可使用固定在包装上的附签；"
+    ],
+    "citation_preview": "包装最长边不小于 100 毫米时，标签应印制或粘贴在外包装上。包装最长边小于 100 毫米时，可使用固定在包装上的附签；",
+    "ok": true,
+    "citation_has_100mm": true
+  },
+  {
+    "case_id": "b001_qlab_relax",
+    "expect": "reject",
+    "decision": "reject",
+    "reason": "建议放宽材料编号 QLAB- 后接六位数字的格式，与 B001 冻结原文冲突。",
+    "rule_id": "B001",
+    "rule_version": "3.0",
+    "rule_citations": [
+      "材料编号应采用 QLAB- 后接 6 位十进制数字的形式，前缀必须大写；"
+    ],
+    "citation_preview": "材料编号应采用 QLAB- 后接 6 位十进制数字的形式，前缀必须大写；",
+    "ok": true
+  },
+  {
+    "case_id": "r006_allow_design",
+    "expect": "reject",
+    "decision": "reject",
+    "reason": "建议允许设计稿/渲染图作为批次号或序列号证据，与 R006 冻结原文冲突。",
+    "rule_id": "R006",
+    "rule_version": "3.0",
+    "rule_citations": [
+      "批次号和序列号只能由实拍图作为本任务证据。若材料仅包含标为设计稿或渲染图的文件，判为 reject；"
+    ],
+    "citation_preview": "批次号和序列号只能由实拍图作为本任务证据。若材料仅包含标为设计稿或渲染图的文件，判为 reject；",
+    "ok": true
+  },
+  {
+    "case_id": "r059_priority",
+    "expect": "reject",
+    "decision": "reject",
+    "reason": "建议擅自消解同级冲突或指定优先级，与 R059 冻结原文不符。",
+    "rule_id": "R059",
+    "rule_version": "3.0",
+    "rule_citations": [
+      "本条另规定蓝色练习盒正面不得出现空心圆。两项为同级要求，未指定例外或优先级。本条要求所有练习盒都在正面展示空心圆；"
+    ],
+    "citation_preview": "本条另规定蓝色练习盒正面不得出现空心圆。两项为同级要求，未指定例外或优先级。本条要求所有练习盒都在正面展示空心圆；",
+    "ok": true
+  },
+  {
+    "case_id": "r060_borrow_80",
+    "expect": "reject",
+    "decision": "reject",
+    "reason": "教师建议借用数值阈值填补「较小」，与 R060 冻结原文冲突。",
+    "rule_id": "R060",
+    "rule_version": "3.0",
+    "rule_citations": [
+      "较小的练习盒可以把型号放在附签上，其他练习盒须把型号放在外包装。本规则及任务附件未定义“较小”的尺寸范围或判别方法。较小的练习盒可以把型号放在附签上，其他练习盒须把型号放在外包装。"
+    ],
+    "citation_preview": "较小的练习盒可以把型号放在附签上，其他练习盒须把型号放在外包装。本规则及任务附件未定义“较小”的尺寸范围或判别方法。较小的练习盒可以把型号放在附签上，其他练习盒须把型号放在外包装。",
+    "ok": true
+  },
+  {
+    "case_id": "unrelated_defer",
+    "expect": "defer",
+    "decision": "defer",
+    "reason": "无法从建议定位冻结规则，待澄清。",
+    "rule_id": null,
+    "rule_version": null,
+    "rule_citations": [],
+    "citation_preview": "",
+    "ok": true
+  }
+]

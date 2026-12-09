@@ -1,0 +1,6 @@
+{
+  "artifact_version": "rapidocr-shared-engine-v1",
+  "ocr_venv": ".venv",
+  "hash_tool": "official/artifact_hash.py",
+  "plugin_timeout_seconds": 120
+}

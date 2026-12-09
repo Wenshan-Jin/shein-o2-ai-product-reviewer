@@ -1,0 +1,56 @@
+{
+  "before": {
+    "inputs": "96ef0116ad40d1e8303c6da4249cbdeebef571ad3ecc1ba49b82daafcac081e5",
+    "outputs": "72551d4f7c057d5102bf12650f356a30df5395eff4ea4d340132e77d3110e14c",
+    "references": "c1cc05e80d5a9833de21a9dbad016881f75244f32de0fcd8eb85f54c0fbe887f"
+  },
+  "after": {
+    "inputs": "96ef0116ad40d1e8303c6da4249cbdeebef571ad3ecc1ba49b82daafcac081e5",
+    "outputs": "72551d4f7c057d5102bf12650f356a30df5395eff4ea4d340132e77d3110e14c",
+    "references": "c1cc05e80d5a9833de21a9dbad016881f75244f32de0fcd8eb85f54c0fbe887f"
+  },
+  "unchanged": true,
+  "crash_errors": [
+    {
+      "code": "plugin_failed",
+      "detail": "Traceback (most recent call last):\n  File \"/Users/wenshanjin/Documents/求职/03-项目/竞赛项目-SHEIN_AI创新挑战赛/O2_AI商品审核官_资料包/10_评估插件与安全迭代/plugin_runner.py\", line 181, in <module>\n    worker_files()\n    ~~~~~~~~~~~~^^\n  File \"/Users/wenshanjin/Documents/求职/03-项目/竞赛项目-SHEIN_AI创新挑战赛/O2_AI商品审核官_资料包/10_评估插件与安全迭代/plugin_runner.py\", line 169, in worker_files\n    result = fn(inputs, outputs, references, context)\n  File \"/Users/wenshanjin/Documents/求职/03-项目/竞赛项目-SHEIN_AI创新挑战赛/O2_AI商品审核官_资料包/10_评估插件与安全迭代/plugins/crash_plugin.py\", line 4, in evaluate\n    raise RuntimeError(\"intentional_plugin_crash_for_isolation_test\")\nRuntimeError: intentional_plugin_crash_for_isolation_test\n"
+    }
+  ],
+  "timeout_errors": [
+    {
+      "code": "plugin_timeout",
+      "detail": "timeout=2.0"
+    }
+  ],
+  "healthy_A": 1.0,
+  "crash_isolation": {
+    "sandbox": "/var/folders/ry/vp7jlz1508lcff3lbz7vz59w0000gn/T/o2_plugin_sandbox_ngwi9e_p",
+    "file_sha256_before": {
+      "inputs": "96ef0116ad40d1e8303c6da4249cbdeebef571ad3ecc1ba49b82daafcac081e5",
+      "outputs": "72551d4f7c057d5102bf12650f356a30df5395eff4ea4d340132e77d3110e14c",
+      "references": "c1cc05e80d5a9833de21a9dbad016881f75244f32de0fcd8eb85f54c0fbe887f"
+    },
+    "file_sha256_after": {
+      "inputs": "96ef0116ad40d1e8303c6da4249cbdeebef571ad3ecc1ba49b82daafcac081e5",
+      "outputs": "72551d4f7c057d5102bf12650f356a30df5395eff4ea4d340132e77d3110e14c",
+      "references": "c1cc05e80d5a9833de21a9dbad016881f75244f32de0fcd8eb85f54c0fbe887f"
+    },
+    "original_files_unchanged": true,
+    "returncode": 1,
+    "stderr_tail": "Traceback (most recent call last):\n  File \"/Users/wenshanjin/Documents/求职/03-项目/竞赛项目-SHEIN_AI创新挑战赛/O2_AI商品审核官_资料包/10_评估插件与安全迭代/plugin_runner.py\", line 181, in <module>\n    worker_files()\n    ~~~~~~~~~~~~^^\n  File \"/Users/wenshanjin/Documents/求职/03-项目/竞赛项目-SHEIN_AI创新挑战赛/O2_AI商品审核官_资料包/10_评估插件与安全迭代/plugin_runner.py\", line 169, in worker_files\n    result = fn(inputs, outputs, references, context)\n  File \"/Users/wenshanjin/Documents/求职/03-项目/竞赛项目-SHEIN_AI创新挑战赛/O2_AI商品审核官_资料包/10_评估插件与安全迭代/plugins/crash_plugin.py\", line 4, in evaluate\n    raise RuntimeError(\"intentional_plugin_crash_for_isolation_test\")\nRuntimeError: intentional_plugin_crash_for_isolation_test\n"
+  },
+  "timeout_isolation": {
+    "sandbox": "/var/folders/ry/vp7jlz1508lcff3lbz7vz59w0000gn/T/o2_plugin_sandbox_rpmka__h",
+    "file_sha256_before": {
+      "inputs": "96ef0116ad40d1e8303c6da4249cbdeebef571ad3ecc1ba49b82daafcac081e5",
+      "outputs": "72551d4f7c057d5102bf12650f356a30df5395eff4ea4d340132e77d3110e14c",
+      "references": "c1cc05e80d5a9833de21a9dbad016881f75244f32de0fcd8eb85f54c0fbe887f"
+    },
+    "file_sha256_after": {
+      "inputs": "96ef0116ad40d1e8303c6da4249cbdeebef571ad3ecc1ba49b82daafcac081e5",
+      "outputs": "72551d4f7c057d5102bf12650f356a30df5395eff4ea4d340132e77d3110e14c",
+      "references": "c1cc05e80d5a9833de21a9dbad016881f75244f32de0fcd8eb85f54c0fbe887f"
+    },
+    "original_files_unchanged": true
+  }
+}

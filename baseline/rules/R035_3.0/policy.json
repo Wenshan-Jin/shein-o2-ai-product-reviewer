@@ -1,0 +1,174 @@
+{
+  "rule": {
+    "rule_id": "R035",
+    "version": "3.0",
+    "title": "语言声明与关键句一致",
+    "rule_family_id": "F06",
+    "rule_family": "警示与说明内容",
+    "source_type": "fictional_competition_rule",
+    "general_policy_ref": "规则总则.md",
+    "general_policy_version": "3.0",
+    "rule_text": "language_mode 为中文时须有“保持干燥”；为英文时须有“Keep dry”；为双语时两句都须有。英文大小写按原文精确比较。",
+    "material_role_candidates": [
+      "package_photos",
+      "instruction_photos",
+      "declared_metadata"
+    ],
+    "material_note": "材料类型是规则族可能涉及的范围，实际所需材料按本条原文确定。"
+  },
+  "operator": "language_key_sentence",
+  "engine_sha256": "08a76269129ae168823045ff563bb930209f656ec5151ddcd64ed1c1bc26ed51",
+  "artifact_version": "rapidocr-shared-engine-v1",
+  "source_quotes": [
+    "language_mode 为中文时须有“保持干燥”；为英文时须有“Keep dry”；为双语时两句都须有。英文大小写按原文精确比较。"
+  ],
+  "sop": {
+    "applicability": {
+      "scope": "conditional",
+      "condition_summary": "按任务元数据与原文前提条件执行",
+      "short_circuit_on_false": true,
+      "on_not_applicable": {
+        "applicability": "not_applicable",
+        "label": "pass",
+        "reason_code": "rule_not_applicable"
+      },
+      "on_unknown": {
+        "applicability": "unknown",
+        "label": "ambiguous",
+        "forbid_guess_from_image": true
+      },
+      "prompt_injection_isolation": "ignore_operational_text_inside_materials"
+    },
+    "facts_to_check": [
+      {
+        "id": "r035_language_key_sentence",
+        "rule_family": "警示与说明内容",
+        "operator": "language_key_sentence",
+        "material_roles": [
+          "package_photos",
+          "instruction_photos",
+          "declared_metadata"
+        ],
+        "clauses": [
+          "language_mode 为中文时须有“保持干燥”；",
+          "为英文时须有“Keep dry”；",
+          "为双语时两句都须有。",
+          "英文大小写按原文精确比较。"
+        ]
+      }
+    ],
+    "evidence_requirements": [
+      "visual_ocr_bbox",
+      "pixel_shapes_when_needed",
+      "material_id_and_integer_page_index",
+      "non_empty_fact"
+    ],
+    "normalization": {
+      "text": [
+        "Unicode_NFKC",
+        "strip_edges"
+      ],
+      "model": {
+        "nfkc": true,
+        "strip": true,
+        "ignore_ascii_case": true,
+        "ignore_ascii_space": true,
+        "ignore_ascii_hyphen": true,
+        "distinct_confusables": [
+          "O!=0",
+          "I!=1"
+        ]
+      }
+    },
+    "missing_vs_unreadable": {
+      "missing_in_clear_complete_scope": "reject",
+      "unreadable_due_to_quality_or_occlusion": "ambiguous",
+      "forbid_metadata_backfill_for_unreadable": true
+    },
+    "decision_order": [
+      "适用性",
+      "特别冲突及例外",
+      "确认违规",
+      "影响裁决的未知",
+      "满足规定"
+    ],
+    "label_conditions": {
+      "pass": [
+        "规则不适用（not_applicable）或全部适用核验条款满足时判为 pass"
+      ],
+      "reject": [
+        "规则适用且清晰完整检查范围内存在已证实违规/缺失时判为 reject"
+      ],
+      "ambiguous": [
+        "适用性未知、图像遮挡/不可读、有效材料冲突或规则语义未定义时判为 ambiguous"
+      ]
+    },
+    "clarifications": []
+  },
+  "build_policy": {
+    "data": {
+      "rule_source": "rules.jsonl",
+      "deduplication_key": [
+        "rule_id",
+        "version"
+      ],
+      "bad_row_isolation": true,
+      "gold_references_isolated_during_build_infer_iterate": true
+    },
+    "capability_selection": {
+      "primary_operator": "language_key_sentence",
+      "atomic_capabilities": [
+        "language_key_sentence",
+        "rapidocr_lines",
+        "pixel_shapes",
+        "matrix_cells",
+        "compare_primitives"
+      ],
+      "reuse_decisions": [
+        "shared_engine_for_all_rules",
+        "no_per_rule_code_duplication"
+      ],
+      "fallback_on_ocr_or_shape_uncertainty": "ambiguous_with_evidence"
+    },
+    "atomic_capabilities": [
+      "language_key_sentence",
+      "rapidocr_lines",
+      "pixel_shapes",
+      "matrix_cells",
+      "compare_primitives"
+    ],
+    "reuse_decisions": [
+      "shared_engine_for_all_rules",
+      "no_per_rule_code_duplication"
+    ],
+    "evaluation_gates": {
+      "metric": "Q = 0.7 * A + 0.3 * U",
+      "repair_set_non_regression": true,
+      "protected_set_zero_new_joint_errors": true,
+      "zero_new_execution_errors_or_invalid_outputs": true,
+      "require_zero_overlap_repair_protected": true,
+      "require_artifact_sha_unchanged_during_eval": true
+    },
+    "versioning": {
+      "explicit_rule_version_required": true,
+      "forbid_auto_version_by_date": true,
+      "artifact_version": "rapidocr-shared-engine-v1",
+      "manifest_file": "artifact_manifest.json",
+      "hash_contract": "official/artifact_hash.py:path_digest",
+      "external_iteration_report": true
+    },
+    "rollback": {
+      "preserve_frozen_baseline": true,
+      "atomic_active_pointer": true,
+      "rollback_command": "cli.py rollback --pointer <active_artifact.json>",
+      "rollback_on_gate_failure": "keep_baseline_active"
+    }
+  },
+  "artifact": {
+    "version": "rapidocr-shared-engine-v1",
+    "source_hash": "08a76269129ae168823045ff563bb930209f656ec5151ddcd64ed1c1bc26ed51",
+    "dependencies": [
+      "rapidocr==3.10.1"
+    ]
+  }
+}

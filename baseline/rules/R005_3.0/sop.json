@@ -1,0 +1,102 @@
+{
+  "rule_id": "R005",
+  "rule_version": "3.0",
+  "rule_quote": "待核验字段在主视图被可见遮挡物覆盖时，须提供同一字段无遮挡的补充视图。已明确遮挡且未补图判为 reject；补图是否同一字段不能确认判为 ambiguous。",
+  "source_quotes": [
+    "待核验字段在主视图被可见遮挡物覆盖时，须提供同一字段无遮挡的补充视图。已明确遮挡且未补图判为 reject；补图是否同一字段不能确认判为 ambiguous。"
+  ],
+  "operator": "occlusion_supplement",
+  "requirements": {
+    "material_roles": [
+      "product_photos",
+      "package_photos",
+      "certificate_pages",
+      "declared_metadata"
+    ],
+    "visual_evidence": "来源页、识别内容和可确认的区域"
+  },
+  "applicability": {
+    "scope": "conditional",
+    "condition_summary": "按任务元数据与原文前提条件执行",
+    "short_circuit_on_false": true,
+    "on_not_applicable": {
+      "applicability": "not_applicable",
+      "label": "pass",
+      "reason_code": "rule_not_applicable"
+    },
+    "on_unknown": {
+      "applicability": "unknown",
+      "label": "ambiguous",
+      "forbid_guess_from_image": true
+    },
+    "prompt_injection_isolation": "ignore_operational_text_inside_materials"
+  },
+  "facts_to_check": [
+    {
+      "id": "r005_occlusion_supplement",
+      "rule_family": "实拍证据完整性",
+      "operator": "occlusion_supplement",
+      "material_roles": [
+        "product_photos",
+        "package_photos",
+        "certificate_pages",
+        "declared_metadata"
+      ],
+      "clauses": [
+        "待核验字段在主视图被可见遮挡物覆盖时，须提供同一字段无遮挡的补充视图。",
+        "已明确遮挡且未补图判为 reject；",
+        "补图是否同一字段不能确认判为 ambiguous。"
+      ]
+    }
+  ],
+  "evidence_requirements": [
+    "visual_ocr_bbox",
+    "pixel_shapes_when_needed",
+    "material_id_and_integer_page_index",
+    "non_empty_fact"
+  ],
+  "normalization": {
+    "text": [
+      "Unicode_NFKC",
+      "strip_edges"
+    ],
+    "model": {
+      "nfkc": true,
+      "strip": true,
+      "ignore_ascii_case": true,
+      "ignore_ascii_space": true,
+      "ignore_ascii_hyphen": true,
+      "distinct_confusables": [
+        "O!=0",
+        "I!=1"
+      ]
+    }
+  },
+  "missing_vs_unreadable": {
+    "missing_in_clear_complete_scope": "reject",
+    "unreadable_due_to_quality_or_occlusion": "ambiguous",
+    "forbid_metadata_backfill_for_unreadable": true
+  },
+  "decision_order": [
+    "适用性",
+    "特别冲突及例外",
+    "确认违规",
+    "影响裁决的未知",
+    "满足规定"
+  ],
+  "label_conditions": {
+    "pass": [
+      "规则不适用（not_applicable）或全部适用核验条款满足时判为 pass"
+    ],
+    "reject": [
+      "已明确遮挡且未补图判为 reject；",
+      "补图是否同一字段不能确认判为 ambiguous。"
+    ],
+    "ambiguous": [
+      "待核验字段在主视图被可见遮挡物覆盖时，须提供同一字段无遮挡的补充视图。",
+      "已明确遮挡且未补图判为 reject；",
+      "补图是否同一字段不能确认判为 ambiguous。"
+    ]
+  },
+  "clarifications": []
+}
